@@ -7,11 +7,11 @@ To obtain the necessary files go to this public directory http://www-int.stsci.e
 
 The version described above is very old.  See the next paragraph.  The argument for retrieving what is above is that it sets up the directory structure.
 
-If you have git, you can simply clone the repository branch structure, and then clone the latest release of python into the /progs directory. 
+If you have git, you can simply clone the repository branch structure, and then clone the latest release of python into the python/progs directory. 
 
     $ cd [pathwhereyouwantpythontobe]
     $ git clone https://github.com/agnwinds/python.git -b structure
-    $ cd progs
+    $ cd python/progs
     $ git clone https://github.com/agnwinds/python.git 
 
 You can also do this simply using the ZIP function under the [structures](https://github.com/agnwinds/python/tree/structure "Structure") branch, and then download .tar.gz versions of python under [tags](https://github.com/agnwinds/python/tree/structure "Structure") which are then placed in progs/.
