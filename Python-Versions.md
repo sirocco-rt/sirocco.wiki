@@ -81,7 +81,7 @@ None in code lines, hopefully: this is just a cleaned-up version of macroatom.c 
 In going through these routines, some important points about the current macro atom treatment came to mind and so I've created a new page which contains macro atom notes. matomnotes
  
 
-Python_68g1 - NSH - z.python_68g1_pywindmod.111104.tar
+## Python_68g1 - NSH 
 Precursor - python_68g
 Changes
 bands.c - lines to allow the user to redfine the upper and lower limits for mode 4.
@@ -89,13 +89,13 @@ python.c - changes so if you change the banding in bands.c, the new upper and lo
 pywind_sub.c - changes to write out lots more interesting wind data - again - done for regression testing.
  
 
-Python_68h 
-- NSH - * *z.python_68h.110613.tar.gz
+## Python_68h - NSH 
 
 Precursor python_68g
 Changes
 One simple change in saha.c, line 435. Equation did have same partition function top and bottom. Now correct.
-Python-69a - NSH - z.python_69a.110615.tar.gz
+
+## Python-69a - NSH 
 
 Precursor python_68h
 Changes - This is a major revision to the code, including the ability to define a power law source in the location of the central star, a new ionization mode using the sim factor, a new wind mode to generate a thin shell, and also associated changes to balance.
@@ -168,7 +168,8 @@ There are also some commented out lines which set up the ionization fractions to
 wind_updates2d.c
 There are a few lines here which compute an ionisation parameter in a very simplistic manner, just by working out the luminoisty from 100ev to 50kev, dividing by distance to the centre of the geometry squared, and dividing by the local hydrogen density.
 There are also lines to output ion fractions, but only if the wind type is the thin spherical shell.
-*python_69b2 - NSH - * z.python_69b2.110615.tar.gz
+
+## python_69b2 - NSH 
 
 Precursor 69a
 Changes - There were a couple of 69b versions, but we'll stick a stake in the ground for this one. There are several attempts to fix a few bugs from 69a, and also some modifications to store interesting values to be written out in py_wind. There are also a few mods to py_wind, but only extra options to write out the various new values. The thin shell wind is tidied up, and also the option for a star in the AGN geometry is introduced which means that 69b may have problems with input files meant for 69a. Listed below are the main changes over 69a
@@ -212,7 +213,8 @@ Added statements to make calls to shell_velocty and shell_rho when the wind type
 wind2d.c
 lines to call shell_make_grid if we are in wind type 9
 lines to output lots of information about the one and only cell in a shell wind if we are in that mode.
-*python 69c - NSH - * z.python_69c.110615.tar.gz
+
+## python 69c - NSH 
 
 precursor 69b2
 Changes - the main reason we went to a new version number is that the KWD wind was changed to allow for a new parameter to set the velocity at the base of the wind to be a multiple of the sound speed rather than fixed to be equal to the sound speed. This means that a pf file with a KWD wind from 69b wont work in 69c. Here is a list of the changes.
@@ -231,8 +233,8 @@ shell_wind.c
 removed unused variable dvtemp
 wind_updates2d.c
 removed now unused d2_agn parameter. This was used to compute the IP,but we do it better now.
-*python 69d 
-- NSH - * z.python_69d.110615.tar.gz
+
+## python 69d - NSH 
 
 precursor 69c
 changes - this is a temporary version modified to try and make the non-sim operation agree with 68h. This came about when I tried to run Stuarts input file from the QSO part of the site. It gave totally different results for the temperature distribution. Took a while to make them agree, but the problem appeared to be in a few places.
@@ -254,30 +256,34 @@ more printf lines deleted
 wind2d.c
 yet more printf lines deleted
 finally removed the commented out lines which initially set up the wind with a sim correcion. We decided a while back to set it to saha
-python 69e (in development) NSH
+
+## python 69e (in development) NSH
 
 precursor 69d
 This is the development version - I'll put up here modifications I make as I'm going on. The aim is that this will be the version with compton scattering, but there are a few other problems I want to fix.
 pdf.c
 modificaions made by Knox to fix problems with reweight wind.
-python 69f - nsh & ksl z.python_69f.110802.tar.gz
+
+## python 69f - nsh & ksl 
 
 precursor - 69d but includes mods to pdf.c made by ksl in summer 2011.
 This is intended to be the basis for the next set of major modifications which will become python 70
-*python 69g - nsh & ksl * z.python_69g.110803.tar.gz
+
+## python 69g - nsh & ksl
 
 This is what 69f should have been. Use this one as a baseline for python 70
 python 70 - nsh, ksl, ss - z.python_70.110805.tar.gz
 
-precursor - python_69g
+## precursor - python_69g
+
 This version incorporates cooling and piecewise powerlaw ionization. It has not been tested extensively at this point.
-python_70a 
-- ksl - z.python_70a.110805.tar.gz
+
+## python_70a 
 
 precursor - python_70
 This version turns adiabatic heating on. It also has fixes to py_wind to make it work with the piece wize powerlaw ionization. Some clean up and additional commenting done in the process.
-*python_70b 
-- nsh - * z.python_70b.110829.tar.gz
+
+## python_70b - nsh 
 
 precursor - python_70a
 This version implements dielectronic recombination in the ionization balance calculations but not as a cooling mechanism. There are two new files
@@ -287,35 +293,37 @@ also required to get this working is a change to Python/data66/atomic/standard39
 the DR file is clist_K.txt
 The other main changes in this version are to stuart_sim.c. There was an error in the previous implementaion of the piecewise power law implementation where the only band used was one past the last band! This is fixed, but that in turn showed up problems with doing the frequency check (to see what value of w and alpha should be used) in the integrated function. This made the function discontinuous, and caused major issues with qromb. This check is now outside in xinteg_sim. The code runs.
 There are also some more comments here and there.
-python_70b- ksl z.python_70b.110816.tar.gz
+
+## python_70b- ksl 
 
 This is my first implementation of the the torus. This version also includes lots of comments. This needs to be reconciled with Nick's version of 70b
-*python_70c - nsh * z.python_70c.110830.tar.gz
+
+## python_70c - nsh 
 
 precursor 
 - the two 70b versions - this is a reconciled version. I didn't have too much trouble doing this - for the most part we were working on totally different .c modules. I have run the same model on my 70b, and 70c, and they give the same answers for the ion concentraion of carbon 4, to arbitrary accuracy.
-python_70d 
-- ksl - z.python_70d.110916.tar.gz - very minor bug fix in this file ->
-z.python_70d.110917.tar.gz
+
+## python_70d - ksl 
 
 precursor - python-70c
 This version fixes a basic problem with zero emit needed to incorporate adiabatic cooling into the code. Previously the adiabatic cooling did not change as the a one searched for a temperature that would balance heating and cooling. But adiabatic cooling is proportional to t_e and so it should change as you deal with this. The main changes are in the routine ionization.c
 Additional minor changes were made to other routine, especially py_wind_subs.c. Various comments were also added to portions of the code.
 This needs to be integrated into Nick's version of the code. Note that I did not work on the question of whether the compton torus is actually doing what we want, and so problems with this may remain.
-python_70e - nsh - z.python_70e.110921.tar.gz
+
+## python_70e - nsh 
 
 precursor - python70d (0917 version)
 This version fixes the bug that was causing crazy stripes in the data. wind_updates was calling adiabatic_lum with the wrong pointer, and so was getting nonsense results. The previous version fixed the behaviour, but not the root cause.
 This version also includes an addition to the convergence valuation which now subtracts the adiabatic luminosity from the heat tot before deciding if the heating/cooling is converging.
 There is also some minor tidying up in py_wind and py_wind_sub
-python_70f 
-- ksl - z.python_70f.111002.tar.gz
+
+## python_70f - ksl 
 
 precursor - python_70e
 This version fixes a major problem that photons were not being detected as they came into the torus region. The main changes are in photon2d.c and torus,c but other change some purely documentation were made in ionization.c, phot_util.c, python.c, radiation.c, saha.c, stuart_sim.c, wind.c. Also, changes were made to py_wind.c and py_wind_subs.c to make it easier to see various variables.
 I have not attempted to address problems regarding wind emission or anything having to do with ionization though I did begin to look to see what was going on here.
-python_70g 
-- nsh - z.python_70g.111003.tar.gz
+
+## python_70g - nsh
 
 precursor - python_70f
 This version incorporates a very approximate treatment of dielectric recombination cooling.
@@ -326,7 +334,8 @@ emission.c removed compton luminosity from here. It was being added to the quant
 ionization.c some changes to the values reported in the convergence - the main change is to add compton cooling and DR cooling to the zero_emit function alongside adiabatic cooling. This means that they contribute to the cooling but are not used to calculate wind luminosity.
 wind_updates2d.c changes made to how heating and cooling mechanisms are reported to reflect the way that there are now three cooling mechanisms that are not luminosities...
 resonate.c - removed a load of reporting lines put in by NSH for an interesting photon ages ago.
-python_70i - nsh z.python_70i.111012.tar.gz
+
+## python_70i - nsh
 
 precursor - python_70g (70h got skipped)
 emission.c - statement added to allow wind emission from torus to work - probably - not really very well tested.
@@ -351,7 +360,8 @@ added lines to compute the IP from the photons
 added lines to increment photon counters by nphot/energy to give actual numbers rather than packets.
 resonate.c - took a print line out
 stuart_sim.c - made it so all the diagnostic files only get generated in diag is set to 1
-python_71 - ksl z.python_71.111229.tar.gz
+
+## python_71 - ksl 
 
 precursor - python_70i
 The main changes are as follows:
@@ -364,7 +374,8 @@ bands.c - The code which establishes the bands for calculating the power law fac
 python.h - the parameters that are associated with setting up the bands for the power law spectrum, e.g nxbands and xfreqs have been moved into the geo structure (so they are accessible from py_wind)
 Many comments have been added or modified. We need to be more consistent on how we do these.
 Note that some routines have been processed with indent in order
-python_71a - nsh z.python_71a.120127.tar.gz
+
+## python_71a - nsh
 
 precursor - python_71
 One change:
@@ -379,7 +390,8 @@ errors. Also, the dielectronic recombination file is in it and standard70 which 
 The changes are in
 recomb.data - lines for many ions above Z=14 uncommented
 elem_ions_ver.py - lines for elements 15, 17, 19, 24, 25 and 28 commented out - low relative abundances and not enough x sections to run properly.
-*python_71b - nsh * z.python_71b.120224.tar.gz
+
+## python_71b - nsh 
 
 precursor - python_71a
 The main changes are as follows
@@ -388,7 +400,8 @@ shell_wind.c - various modifications made so that the shell wind uses stellar wi
 spherical.c - slight changes to log some data rather than printf it
 stellar_wind.c - removed references to shell code that had now been removed.
 wind.c - changed calls that used to go to shell wind routines to call stellar wind routines.
-*python_71c BETA - nsh * z.python_71c.120224.tar.gz
+
+## python_71c BETA - nsh 
 
 precursor - python_71b
 This is very much a work in progress, but represents the first version of the code to contain a multiple temperature saha equation approach to finding ionisation state. The idea is you pick a good temperature to calculate LTE abundances at - i.e. one that is guaranteed to give you abundances in each of two adjacent states, then you apply corrections to take account of the fact you are not in LTE. This is simply the general case of the corrections we have been doing all along. This version does not work properly, and is put here to make sure we all have a common version to debug
@@ -401,7 +414,8 @@ saha.c - support for the new modes
 zeta.c - changed the zeta code to do a bit more in the routine. It now also works out where in the ground state table you need to be. It is currently only called by the new code.
 There is also an entirely new file - variable_temperature.c that contains all the rest of the new code.
 There is also also a file test_saha.c - very rough and ready that lets one explore the saha abundances etc for input parameters. THere ? is support in the makefile to allow make test_saha to build it.
-*python_71e - nsh * z.python_71e.120404.tar.gz
+
+## python_71e - nsh 
 
 precursor python_71c (71d's were various test builds)
 This version seems stable, and the blackbody variable temperature mode (6) agrees with the lucy mazzali mode (3) although it is much slower due to many integrations. The power law mode still needs more testing.
@@ -410,8 +424,8 @@ atomic-h - a new variable in the ion structure called topbase_ground - the groun
 get_atomicdata.c - some new lines to work out which level is the ground state, and assign it correctly to topbase_ground.
 variable_temperature.c - several changes, all commented to make it work better
 wind_updates2d.c - minor changes to write out some more details.
-*python_72b 
-- nsh- * z.python_72b.120601.tar.gz
+
+## python_72b - nsh
 
 precursor python_71e - 72a's were lots of test versions.
 I'm posting this version because I'm running some test cases on Iridis using it, and I want to make sure it remains a stable version. It will be changed almost immediately into 72b2.
@@ -430,7 +444,8 @@ power.c - a few changes to what is written out - includes energies with band lim
 python.h - some new elements in the plasma structure to hole induced compton heating
 radiation.c - some lines to zero induced compton heating, and write it out
 test_saha.c lots of changes, but this is a test code...
-*python_72c - nsh - * z.python_72c.120620.tar.gz
+
+## python_72c - nsh
 
 precursor python_72b
 This version contains the experimental code implementing the cardona partition functions and also tracking of photons passing through a given cell and contributing to its spectrum
@@ -443,9 +458,8 @@ partition.c - two new functions, cardona_part_func and cardona_part_func_2 which
 python.h 
 - a new file pointer (pstatptr) to hold photon data, a flag (cell_phot_stats) to say wether we are logging photons, an array (ncell_stats[NCSTAT] ? ) which holds the cells we are examining and ncstat - the number of cells we are looking at, up to a maximum of 10.
 radiation.c - lines to write out photon stats
-*python_73e 
-- nsh - * z.python_73e.120828.tar.gz * plus new atomic data *
-new_atomic_data.tar
+
+## python_73e - nsh 
 
 precursor python_72c
 There was a lot of frenzied activity in the early summer of 2012, this is a stable (ish) version. Balance and thin shell python works, but there is a definite bug in python, which is causing some cause for concern...
