@@ -1,3 +1,9 @@
+The following is taken from the Confluence site and is the notes on release pre GitHub. 
+
+Downloads of these versions can be found under [Tags](https://github.com/agnwinds/python/tags)
+
+
+
 It would be nice if we knew how the various versions of Python were changing, but we have not been consistent regarding this, and it is extremely difficult to reconstruct. Our aim is to do better in future, as more people begin to use the code
 
 These notes are taken from the [Confluence Wiki](https://confluence.stsci.edu/display/StarWiki/PythonVersions). Note that when STScI changed to Confluence, they did not actually move the files there.   Instead they placed links to location where they archived the old wiki.  These may have different names and passwords than you used to get to this site.  Contact Knox if you do not know yours.  There seems to be no way around this problem
