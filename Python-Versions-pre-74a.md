@@ -2,8 +2,6 @@ The following is taken from the Confluence site and is the notes on release pre 
 
 Downloads of these versions can be found under [Tags](https://github.com/agnwinds/python/tags)
 
-
-
 It would be nice if we knew how the various versions of Python were changing, but we have not been consistent regarding this, and it is extremely difficult to reconstruct. Our aim is to do better in future, as more people begin to use the code
 
 These notes are taken from the [Confluence Wiki](https://confluence.stsci.edu/display/StarWiki/PythonVersions). Note that when STScI changed to Confluence, they did not actually move the files there.   Instead they placed links to location where they archived the old wiki.  These may have different names and passwords than you used to get to this site.  Contact Knox if you do not know yours.  There seems to be no way around this problem
@@ -496,66 +494,3 @@ variable_temperature.c
 wind2d.c - changes to deal with some new parameters than need zeroing
 wind_updates2d.c - changes to keep allow new estimators to be updated
 zeta.c - changes to subsume parts of saha into a all purpose calculation for zeta.
-
-## python_74a 
-- nsh - 
-
-precusror - python_73e
-This is intended to be the stable version which is to be used for generating data for the 2012 paper.
-The main changes are:
-atomic.h - A structure gaunt_total put in to hold Sutherlands gaunt factors
-bands.c - the usual changes here, since the power law bands are still hardcoded. There are also new modes to try and match the PL bands.
-bb.c - emittance_bb had been changed in 73e to integrate the bb function directly, rather than use tabulated data. This was causing crashes, so changed back in this version.
-emission.c - several changes
-put in a new counter for lum_adiabatic - there were problems with adiabatic cooling that were not picked up bacause it was not being reported
-code put into total_ff and ff to use the sutheralnd gaunt factor data
-a new routine gaunt_ff written to compute the gaunt factor for free free from sutherlands data - it interpolates on gsquared.
-get_atomicdata.c - lines to read in gaunt factor
-levels.c - a new mode to but all levels into ground state - this is an improvement for PL dominated cases but we should really do better
-lines.c - some lines added, and then commented out to implement the approximate gaunt factor to line emission as in hazy 2.This is under development
-partition.c - made it possible to call partition_functions_2 with a weight, this is to allow more flexibility. For the PL_case, we cann with w=0 to force everything into the ground state
-python.c - added ionization options into the question line - set the spectype for the power law to SPECTYPE_POW, rather than defaulting to models, set the innermost stable orbint to 6Rg insead of 12Rg
-python.h - added lum_adiabatic into the geo array to store the total adiabatic cooling of the wind, and also kappa_ff_factor into the plasma structure to calculate the gaunt factor for free free heating, mean_ds also put in to see the mean disatnce travlled by a photon packet in a cell. This will allow one to see if ta cell is effectively optically thin...
-radiation.c - kappa_ff changed to take account of a gaunt factor. There is also a new subroutine put in to calculate the kappa_ff_factor.
-
-
-## python_74a_ksl - ksl 
-Precursor is python_74a
-This version 
-Fixes the problem of too many photons out of the allowed intervals in spectrum_create
-Changes the way bb photons are create when they are very far from the peak of the spectrum to reduce the possibility of NaN being produced
-Various updates to comments
- 
-
-## python_74b - nsh
-Precursor is python_74a_ksl 
-Changes this version
-python.c - changed call to pop_kappa_ff_array (); so it only occurs if there is data to allow it to work!
-emission.c - changed ff and total_free to allow proper operation if gaunt factor data has not been read in
-radiation.c - changed kappa_ff to allow proper operation if no gaunt factors.
-variable_temperature.c - changed code so density is computed in a copy of the actual array, and changes to the plasma structure only made on proper completion. If the loop searching for n_e fails, then the old densities are retained.
- 
-
-## python_74b1 - nsh 
-Precursor is python_74b
-Changes this version
-All sane checks in all files now have an error message associtated with them that reports SUBROUTINE:sane_check <information>
-A lot of files have been modified, but those without any errors associated with sane checks were
-variable_temperature checks on densities 
-thierry.c - few sane checks had errors - but I doubt this file is called very much - seems experimental
-vector.c - there was one sane check without an error, for calculating the length of a vector
-saha.c - checks on densities - this was the original pattern for the vriable_temperatures code, hence the copied lack of errors!
-
-## python_74b2 - nsh DO NOT USE  - THIS VERSION CONTAINS A SERIOUS BUG WHICH CAUSES SMALL MODELS LIVE CVS TO FAIL...
-Precursor is python_74b1
-changes this version
-python.c - dfudge now set to 1e5cm or rmax/1e10, whichever is larger
-python.h - two new parameters - MAX_DS_ERR - global to say home many tiny steps a photon can make, and P_DS_ERR added as an option for the photon status to say if it has been thrown away. Also a global variable small_ds_count, the tally of tiny steps for a current photon.
-photon2d.c - Modified translate_in_wind to check if a photon is going to make a step smaller than DFUDGE*1.1 - i.e. its computed distance to the wind is only 10% of the pushthruogh distance. Photon is thrown away with status P_DS_ERR if it makes more than MAX_DS_ERR tiny steps.
-resonate.c - modified the small dv error so it does not report if the photon has already been flagged as having a tiny ds.
-trans_phot.c - zero the small_ds_count tally for the current photon.
-
-## python_74b4 - nsh 
-Precursor is python_74b1 - this papers over the bug NSH121214_2 by increasing DFUDGE to a larger value for large models.
-changes this version
-python.c - dfudge now set to 1e5cm or rmax/1e10, whichever is larger.
