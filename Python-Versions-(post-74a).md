@@ -1,4 +1,3 @@
-
 ### python_74a - nsh  
 precursor - python_73e
 
@@ -124,3 +123,37 @@ Changes this version
 ### python_75e
 
 Identical to Python 75d but beautified with gnu indent.
+
+
+### Python76
+
+* Precursor is python_75e 
+* This is a pre-parallelisation version from the June meeting
+Coding changes:
+* Bugfixes
+  * no. 11 PYWIND MALLOC MATOM BUG: Fixed by removing free statements in gridwind.c
+  * no. 16 SPHERICAL POLAR RTHETA BUG: Fixed by KSL, see bug report
+    * changes to rtheta.c to stop negative z problem
+*  no. 9 WINDSAVE BUG: new variables in geo and palsma structure so correct luminosities written out in pywind
+    * involved changes to py_wind_sub, wind_updates and python.h
+* Changed how watchdog timer prints to screen
+* general code cleanup and minimising command line writing
+* Updated bands.c to add a new mode in bands_init which allows in a general fashion to set bands logarithmically. This is band mode 8.
+* makefile edited to use debug option if compiled with D=1 option (e.g. make D=1 python)
+
+### Python 76a
+
+Precursor is Python 76
+
+* Certain features have been parallelised
+    * ionization cycles photon propagation
+    * ionization cycles spectrum
+    * ionization cycles wind update
+
+* makefile now uses mpicc
+* certain mpi libraries now used in python.h
+* Files edited:
+    * Makefile
+    * python.h
+    * python.c
+    * wind_updates.c
