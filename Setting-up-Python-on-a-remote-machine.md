@@ -1,5 +1,5 @@
 # How to get python and how to run it on a new machine.
-What machines will python run on? We have run python on Sun Unix, on various version of Redhat linux, and on MAC OSX (Tiger). It is compiled using gcc and g77. It uses the Gnu Scientific Libraries (gsl)
+What machines will python run on? We have run python on Sun Unix, on various version of Redhat linux, and on MAC OSX (Tiger --> Lion). It is compiled using gcc. It uses the Gnu Scientific Libraries (gsl)
 
 ## Retrieving the software the first time:
 Python and the various routines associated are set up in a self-contained directory structure. The basic directory structure and the data files that one needs to run Python need to be retrieved (and most likely recompiled).
