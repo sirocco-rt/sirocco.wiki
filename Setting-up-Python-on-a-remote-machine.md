@@ -2,12 +2,11 @@
 What machines will python run on? We have run python on Sun Unix, on various version of Redhat linux, and on MAC OSX (Tiger --> Lion). It is compiled using gcc. It uses the Gnu Scientific Libraries (gsl)
 
 ## Retrieving the software the first time:
-Python and the various routines associated are set up in a self-contained directory structure. The basic directory structure and the data files that one needs to run Python need to be retrieved (and most likely recompiled).
-To obtain the necessary files go to this public directory http://www-int.stsci.edu/~long/xpub/Python/ and retrieve the latest version of z.Python.dist.xxxxx.tar.gz and unpack it. This contains a somewhat old version of all of the programs as well as the data files you need. It may be that python will run out of the box, as the version of python in this tar file was compiled on Redhat linux, but it is more likely that some or all of the routines have been updated. For this reason you will probably want to retrieve new versions of python and kpar as described below.
+Python and the various routines associated are set up in a self-contained directory structure. The basic directory structure and the data files that one needs to run Python need to be retrieved (and most likely recompiled).  
 
-The version described above is very old.  See the next paragraph.  The argument for retrieving what is above is that it sets up the directory structure.
+To obtin the directory sturctue, simply retrieve it using git as follows to clone the directory structure:
 
-If you have git, you can simply clone the repository branch structure, and then clone the latest release of python into the python/progs directory. 
+Then you will clone the latest release of python into the python/progs directory. 
 
     $ cd [pathwhereyouwantpythontobe]
     $ git clone https://github.com/agnwinds/python.git -b structure
