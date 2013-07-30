@@ -2,13 +2,15 @@ This is currently the old page. Will be updated in due course.
 
 This is a description of how to get and use atomic data for Python
 ksl's earlier work on this is on confluence. The principle motivation for this page is to understand how to add macro atoms
-Location of information
-NIST - Claims and probably is the best, but the data are not organized as well as in other databases. Thus NIST requires more hand work
-Chianti- contains everything one needs, except photoionzation, but is not as complete as NIST. The files presented are all ascii, and the columns are defined int he Chianti users guide
-The basic files for use in python for each ion are .elvlc - the energy level file, the wgfa file - the lines file with oscillator strengths.
+### Location of information
+* [NIST](http://physics.nist.gov/PhysRefData/ASD/index.html): Claims and probably is the best, but the data are not organized as well as in other databases. Thus NIST requires more hand work
+* [Chianti](http://www.arcetri.astro.it/science/chianti/chianti.html): contains everything one needs, except photoionzation, but is not as complete as NIST. 
+    * The files presented are all ascii, and the columns are defined int he Chianti users guide
+    * The basic files for use in python for each ion are .elvlc - the energy level file, the wgfa file - the lines file with oscillator strengths.
 There are also other files, especially one for collision strengths which might be useful in future
-Topbase - The general problem with topbase is the accuracy of the wavelengths that are reported. (There is an associated TipBase ? but as far as ksl could determine this was not exceptionally helpful)
-MacroAtoms
+* [Topbase](http://cdsweb.u-strasbg.fr/topbase/topbase.html): The general problem with topbase is the accuracy of the wavelengths that are reported. (There is an associated TipBase ? but as far as ksl could determine this was not exceptionally helpful)
+
+### MacroAtoms
 Basically to add MacroAtoms one needs to do the following:
 Modify the ion information to allow for treating a particular ion as a MacroAtom, basically setting aside storage for the MacroAtom ?
 Add level information in a special format
