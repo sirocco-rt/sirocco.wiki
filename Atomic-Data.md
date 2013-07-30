@@ -12,11 +12,12 @@ There are also other files, especially one for collision strengths which might b
 
 ### MacroAtoms
 Basically to add MacroAtoms one needs to do the following:
-Modify the ion information to allow for treating a particular ion as a MacroAtom, basically setting aside storage for the MacroAtom ?
-Add level information in a special format
-Add line information in a special format
-Add photoionziation data in a special format
-The crucial bits in this assure that one has the correct linkages between lines and levels and photoionization.
+* Modify the ion information to allow for treating a particular ion as a MacroAtom, basically setting aside storage for the MacroAtom ?
+* Add level information in a special format
+* Add line information in a special format
+* Add photoionziation data in a special format
+* The crucial bits in this assure that one has the correct linkages between lines and levels and photoionization.
+
 At present, an atom needs to be treated as either a simple atom or a MacroAtom. One cannot mix simple and MacroIons of the same atom. This is a limitation of the code and if necessary could be changed.
 ```
 Ions
