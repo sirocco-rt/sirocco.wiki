@@ -1,5 +1,19 @@
 What machines will python run on? We have run python on Sun Unix, on various version of Redhat linux, and on MAC OSX (Tiger --> Mountain Lion). It is compiled using mpicc, with an option to compile with gcc. It uses the Gnu Scientific Libraries (gsl)
 
+###JM130731:
+
+I'm trying to change this so all a user has to do is
+
+```
+git clone https://github.com/agnwinds/python.git -b structure
+export $PYTHON=$HOME/python/
+cd $PYTHON
+make install
+```
+
+This more or less works in the structure branch, which has a makefile and install.txt, but requires a release of Python76b to work. once this is done I will finalise this.
+
+
 ### Retrieving the software the first time:
 Python and the various routines associated are set up in a self-contained directory structure. The basic directory structure and the data files that one needs to run Python need to be retrieved (and most likely recompiled).  
 
