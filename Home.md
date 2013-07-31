@@ -1,6 +1,6 @@
 Python, aside from being a programming language, is a radiative transfer code.
 
-[Setting up Python on a remote machine](/agnwinds/python/wiki/Setting-up-Python-on-a-remote-machine "Setting up")
+[Installing Python](/agnwinds/python/wiki/Installing-Python "Installing Python")
 
 [Python Versions (pre-74a)](/agnwinds/python/wiki/Python-Versions-pre-74a "Versions")
 
