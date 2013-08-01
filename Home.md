@@ -12,4 +12,6 @@ Python, aside from being a programming language, is a radiative transfer code.
 
 [Python Outputs] (/agnwinds/python/wiki/Python-Outputs "Python Outputs")
 
+[Input Format](/agnwinds/python/wiki/Input-Format "Input Format")
+
 To use Python, contact long@stsci.edu
