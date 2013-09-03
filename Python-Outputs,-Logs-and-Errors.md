@@ -1,5 +1,7 @@
 At the moment this is just the old page from the confluence site.
 
+### Output Files
+
 Python produces a number of files. The most important ones are as follows:
 
 **.wind_save** - a binary file that contains essentially all information about the wind as calculate in the ionization phase of the program. This file can be read with the routine py_wind, where you can see and print out parameters such as the fraction ionization of CIV in ascii or fits-formats.
@@ -70,5 +72,36 @@ A typical, that is "good" result is as follows
  !!Check_converging: 532 (0.980) converged and 383 (0.705) converging of 543 cells
 ```
 This was a model with a 30x30 grid. Of the 900 cells, 543 cells contained plasma and are therefore checked out for convergence.
-If you are concerned about convergence issues and want to learn more about what is happening there are ways to restart a calculation that are described under Using a pre-existing model and ways to print out the windsave file for every cycle, see
-Python Keyword Definitions , under Extra.Diagnostics
+If you are concerned about convergence issues and want to learn more about what is happening there are ways to restart a calculation that are described under Using a pre-existing model and ways to print out the windsave file for every cycle, see Python Keyword Definitions , under Python Inputs.
+
+### Reporting to Screen
+
+**Verbosity**
+
+Python has a verbosity setting, which can be used to suppress what is printed to screen. By default, Python is run with verbosity 4. The verbosity can be specified with the v flag, e.g. 
+
+```
+py -v 2 root.pf
+```
+
+The verbosity settings are as follows- note that all Logs and Errors are only printed by thread 0 when in parallel mode, and the verbosity does not affect the diag file output:
+
+* 0: print nothing to screen except stderr and stdout (which are used very infrequently in code). This will also print out any error messages MPI throws up in parallel mode.
+* 1: print only log parallel statements which report on progress of various threads
+* 2-4: print Log and error statements for thread 0, and print the keywords and values of the parameter file as it is read in
+* 5: or more, print log_silent statements and error_silent statements
+
+This is clearly slightly illogical at the moment and will be improved. It is dealt with in the routines rdpar.c and log.c.
+
+**Errors** 
+
+In serial mode, errors are reporting correctly for the thread you are on, but in parallel mode the errors on screen are only those of the 0th thread. Thus, two scripts can be used to track the errors thrown up
+
+```
+watchdog.py root.pf    #run while run is ongoing
+py_error.py root.pf    #run after run has finished
+```
+
+These scripts provide the user with on screen error summaries and can be piped to a file.
+
+Currently, python has a few behaviours to control errors. Firstly, if an error occurs more than 100 times then it stops being repoted (note however, that it is still counted). Secondly, if an error occurs more than 1000000/n_threads times then the run is stopped. This may need to be changed.
