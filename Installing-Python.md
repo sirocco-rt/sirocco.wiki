@@ -34,8 +34,12 @@ Once you have a directory your/choice/of/path/python which contains the structur
 
     $ cd your/choice/of/path/python/
     $ make GIT=False install
+    $ cd progs/source_folder
+    $ make clean
+    $ make python
+    $ make clean
 
-
+As you can tell, the git install is simpler!
 
 ### Setting up environment variables
 The only environment variables that is needed is to define PYTHON. For bash or sh users simply place the following::
