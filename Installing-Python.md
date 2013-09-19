@@ -17,18 +17,25 @@ This more or less works in the structure branch, which has a makefile and instal
 ### Retrieving the software the first time:
 Python and the various routines associated are set up in a self-contained directory structure. The basic directory structure and the data files that one needs to run Python need to be retrieved (and most likely recompiled).  
 
-To obtin the directory sturctue, simply retrieve it using git as follows to clone the directory structure:
+
+**If you have git installed:** To obtain the directory structure, simply retrieve it using git as follows to clone the directory structure:
 
 Then you will clone the latest release of python into the python/progs directory. 
 
-    $ cd [pathwhereyouwantpythontobe]
+    $ cd [your_choice_directory]
     $ git clone https://github.com/agnwinds/python.git -b structure
-    $ cd python/progs
-    $ git clone https://github.com/agnwinds/python.git 
+    $ export PYTHON=[your_choice_directory]/python/
+    $ cd $PYTHON
+    $ make install
 
-You can also do this simply using the ZIP function under the [structures](https://github.com/agnwinds/python/tree/structure "Structure") branch, and then download .tar.gz versions of python under [releases](https://github.com/agnwinds/python/releases) which are unpacked and placed in progs/.
+**Without git:** Use the ZIP function under the [structures](https://github.com/agnwinds/python/tree/structure "Structure") branch, and then download .tar.gz versions of the python source under [releases](https://github.com/agnwinds/python/releases).
 
-Stable versions are released in the progs branch of the git repository, along with a git README and release notes in the releases section.
+Once you have a directory your/choice/of/path/python which contains the structure, place the unpacked tar.gz python source folder under your/choice/of/path/python/progs
+
+    $ cd your/choice/of/path/python/
+    $ make GIT=False install
+
+
 
 ### Setting up environment variables
 The only environment variables that is needed is to define PYTHON. For bash or sh users simply place the following::
