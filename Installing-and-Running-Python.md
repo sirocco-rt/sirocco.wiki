@@ -33,7 +33,7 @@ Once you have a directory /path/to/python/ which contains the structure, place t
     $ make clean
     $ cd progs/python_xx #replace xx  version you download
     $ make clean
-    $ make python
+    $ make CC=gcc python       # if you want to use mpicc, ignore the CC=gcc
     $ make clean
 
 Again, for csh use 
