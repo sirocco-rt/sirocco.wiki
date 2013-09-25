@@ -9,36 +9,61 @@ Python and the various routines associated are set up in a self-contained direct
 
 **If you have git installed:** To obtain the directory structure, simply retrieve it using git as follows to clone the directory structure:
 
-Then you will clone the latest release of python into the python/progs directory. 
-
-    $ cd [your_choice_directory]
     $ git clone https://github.com/agnwinds/python.git -b structure
-    $ export PYTHON=[your_choice_directory]/python/
-    $ cd $PYTHON
+
+You then need to cd to the new directory and set your environment variables
+    
+    $ export PYTHON = /path/to/python/
+    $ cd $PYTHON 
     $ make install
+    $ make clean
+
+note that export syntax is for bash- for csh use 
+  
+    $ setenv PYTHON /path/to/python/
+
 
 **Without git:** Use the ZIP function under the [structures](https://github.com/agnwinds/python/tree/structure "Structure") branch, and then download .tar.gz versions of the python source under [releases](https://github.com/agnwinds/python/releases).
 
-Once you have a directory your/choice/of/path/python which contains the structure, place the unpacked tar.gz python source folder under your/choice/of/path/python/progs
+Once you have a directory /path/to/python/ which contains the structure, place the unpacked tar.gz python source folder under /path/to/python/progs/
 
-    $ cd your/choice/of/path/python/
+    $ export PYTHON = /path/to/python/
+    $ cd $PYTHON 
     $ make GIT=False install
-    $ cd progs/source_folder
+    $ make clean
+    $ cd progs/python_xx #replace xx  version you download
     $ make clean
     $ make python
     $ make clean
 
+Again, for csh use 
+  
+    $ setenv PYTHON /path/to/python/
+
 As you can tell, the git install is simpler!
 
 ### Setting up environment variables
-The only environment variables that is needed is to define PYTHON. For bash or sh users simply place the following::
+The only environment variables that is needed is to define PYTHON. For bash or sh users simply place the following:
 
     export PYTHON=$HOME/Python
 
-where $HOME is you would modify $HOME to read something else if you are not installing putting this in your top level directory
-You also need to add $PYTHON/bin to your path, e.g::
+where $HOME is you would modify $HOME to read something else if you are not installing putting this in your top level directory. You also need to add $PYTHON/bin to your path, e.g::
 
     PATH = $PATH:$PYTHON/bin
+
+### Running Python
+
+Once you have added PYTHON to your path, copy the script Setup_Py_Dir to $PYTHON/bin/:
+
+    $ cp $PYTHON/py_progs/setup_scripts/Setup_Py_Dir $PYTHON/bin
+
+Then go to a directory where you want to do a run with parameter file root.pf
+
+    $ Setup_Py_Dir
+    $ py root.pf
+
+The code will now run!
+
 
 ### Directory structure
 
@@ -51,8 +76,27 @@ The python directory structure is fairly simple:
 * software: This directory contains libraries which are used in in python that must be recompiled when creating an installation on a new machine, primarily Bill Pence's cfitsio package and the GNU scientific library gsl
 * Example: A directory with a few examples of python runs. (Note that the input files will have changed and so one may not be able to run these examples without some changes in the input files.)
 
-### Compiling python and the libraries which python needs
+
+
+
+### OLD: Now done in Makefile. Compiling python and the libraries which python needs
+
+The Makefile installation has been tested on Linux and Mac OSX systems.
+
 It may or may not be necessary to recompile python and the associated programs on your machine depending on how closely it matches the linux cluster at STScI . This section describes how to do a clean install on your machine.
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 * **Compile Bill Pence's cfitsio library**
 Cfitsio is a a c library for reading and writing fits files. It is used in python by the routine py_wind. Newer versions of the library can be found here
