@@ -8,6 +8,6 @@ The thermal and ionization structure of a wind model is computed iteratively thr
 each cycle, energy packets are tracked through the wind and their
 effect on the wind’s temperature and ionization state is computed. Once the ionization structure of the wind
 has been determined, a series of ‘spectral cycles’ are executed, in
-which synthetic spectra are generated at speciﬁc inclination angles.
+which synthetic spectra are generated at specific inclination angles.
 
 Python has been used with application to CVs, AGN and YSOs.
