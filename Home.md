@@ -10,7 +10,7 @@ Python, aside from being a programming language, is a radiative transfer code.
 
 [Atomic Data] (/agnwinds/python/wiki/Atomic-Data "Atomic Data")
 
-[Python Outputs] (/agnwinds/python/wiki/Python-Outputs "Python Outputs")
+[Python Outputs] (/agnwinds/python/wiki/Python-Outputs,-Logs-and-Errors "Python Outputs")
 
 [Input Format](/agnwinds/python/wiki/Input-Format "Input Format")
 
