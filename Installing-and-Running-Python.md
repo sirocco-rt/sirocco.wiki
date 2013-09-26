@@ -45,11 +45,16 @@ As you can tell, the git install is simpler!
 ### Setting up environment variables
 The only environment variables that is needed is to define PYTHON. For bash or sh users simply place the following:
 
-    export PYTHON=$HOME/Python
+    export PYTHON=/path/to/python/
 
 where $HOME is you would modify $HOME to read something else if you are not installing putting this in your top level directory. You also need to add $PYTHON/bin to your path, e.g::
 
     PATH = $PATH:$PYTHON/bin
+
+for c shell, use the following commands
+
+    setenv PYTHON /path/to/python/
+    setenv PATH "${PATH}:${PYTHON}"
 
 ### Running Python
 
