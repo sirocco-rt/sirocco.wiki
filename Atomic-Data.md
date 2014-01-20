@@ -63,8 +63,8 @@ This is a set of data assembled after the work in 2012 to improve the agreement 
  * Badnell_GS_RR.txt - ground state recombination rate data from Nigel Badnells site at the university of Strathclyde
  * gffint.dat - gaunt free free factors from Sutherland (1997)
 
-* **atomic_extrap - 130731 - JM**
-This is a data set which is identical except the topbase photoionization cross sections are extrapolated up to 100KeV using the extrapolate_log.py script. This is done by taking the gradient in log-log space at the maximum energy in topbase and carrying out an extrapolation in logarithmically space energy. This can be improved, probably, and has not been tested in any detail.
+* **atomic_77 - 130731 - JM**
+This is a data set which is identical except the topbase photoionization cross sections are extrapolated up to 100KeV using the extrapolate_log.py script, and any which look odd (by eye!) are fudged to a gradient of -3. This is done by taking the gradient in log-log space at the maximum energy in topbase and carrying out an extrapolation in logarithmically space energy. This can be improved, probably, and has not been tested in any detail other than a standard regression test and inspection of each plotted up cross section.
 
 ## MacroAtoms
 Basically to add MacroAtoms one needs to do the following:
@@ -109,6 +109,8 @@ The columns are exactly the same in both cases. Each Level is described by an el
 The primary source for this is usually the NIST database, although similar information is usually available in
 Chianti . One normally wants text output, and eV to describe the levels, and then one needs to put things in energy order. Since they quote J, one converts to g = 2J+1
 
+JM also used Topbase for the Helium data for his CV models.
+
 ### Lines
 For lines, we did not create a specific topbase format, but most of the recent sets of data use a format that is similar to what is need for
 macro atoms.
@@ -129,6 +131,8 @@ LinMacro    1   1           972.27104             0.02899     2    32           
 ```
 For LinMacro the columns are an identifier, the element z, the ion number, the wavelength of the line in A, the absoprion oscillator strength, the lower and upper level mulitplicities, the energy of the lower level and upper level. The utlimate source for this information is usually NIST . The main issue with all of this is that one needs to index everything self-consistently.
 http://physics.nist.gov/PhysRefData/ASD/index.html
+
+JM used Topbase for the Helium data for his CV models.
 
 ### Photoionization
 and the topbase photoionization records look like
