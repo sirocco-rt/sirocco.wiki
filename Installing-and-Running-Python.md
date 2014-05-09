@@ -13,7 +13,7 @@ Python and the various routines associated are set up in a self-contained direct
 
 You then need to cd to the new directory and set your environment variables
     
-    $ export PYTHON = /path/to/python/
+    $ export PYTHON=/path/to/python/
     $ cd $PYTHON 
     $ make install
     $ make clean            # this can take a while, cleaning gsl is a little laborious
