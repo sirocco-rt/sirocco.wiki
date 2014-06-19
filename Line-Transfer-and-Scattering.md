@@ -45,9 +45,12 @@ Python has a number of different line transfer modes, which affect the treatment
 
 **Variable: geo.scatter_mode**
 
-0: isotropic. Simply call the routine randvec every time you want to choose a new direction.
+**0: isotropic** 
+Simply call the routine randvec every time you want to choose a new direction.
 
-1: anisotropic semi-analytic
+**1: anisotropic semi-analytic**
 
-2: anistropic numerical. This is mainly used for the macro atom line transfer mode. The new direction for the photon is chosen by a rejection method according to the Sobolev escape probability along each direction. This is done in the routine scatter.
+**2: anistropic numerical** 
+
+This is mainly used for the macro atom line transfer mode. The new direction for the photon is chosen by a rejection method according to the Sobolev escape probability along each direction. This is done in the routine scatter.
 
