@@ -30,6 +30,10 @@ Python has a number of different line transfer modes, which affect the treatment
 * free-free, compton and bound-free opacities attenuate the weight of the photon
 * wind emission produces additional photons, which have their directions chosen isotropically. The amount of radiation produced is attenuated by the escape probability.
 
+**5: Escape Probability, Semi-Analytic Anisotropic Scattering**
+
+* as mode 4, but we use scattering mode 2, the 'thermal trapping method' to choose an anistropic direction when an r-packet deactivation or scatter occurs.
+
 **6: Macro Atoms, Isotropic Scattering**
 
 * we use macro-atom line transfer. 
@@ -39,6 +43,14 @@ Python has a number of different line transfer modes, which affect the treatment
 **7: Macro Atoms, Anisotropic Scattering**
 
 * as mode 6, but we use scattering mode 2, the 'thermal trapping method' to choose an anistropic direction when an r-packet deactivation or scatter occurs.
+
+**8: Macro Atoms, Anisotropic Scattering, All simple ions**
+
+* as mode 7, but we treat all ions as simple
+
+**9: Macro Atoms, Anisotropic Scattering, All simple ions**
+
+* as mode 7, but we use scattering mode 1
 
 
 ### Scattering Modes
@@ -53,4 +65,3 @@ Simply call the routine randvec every time you want to choose a new direction.
 **2: anistropic numerical** 
 
 This is mainly used for the macro atom line transfer mode. The new direction for the photon is chosen by a rejection method according to the Sobolev escape probability along each direction. This is done in the routine scatter.
-
