@@ -1,5 +1,7 @@
 We want to release Python publicly, but there are various issues we need to work out.  Some, probably the most serious of these have to do with modifications to Python and so I have started this page here.  There is considerable tension between some of the things that we have been doing for development and some of the things one would want for a program we are releasing and supporting.
 
+(Note: We already have some bug issues for the public release.  This page is intended to be limited to approaches rather than specifics.)
+
 Use of github:  There are alternatives to using github that would split the issues associated with our development and those associated with a public release.  However, an advantage of using github is that we can make and commit changes frequently and there is not reason that users that we are working with should not have access to these.  
 
 Naming of keywords: It's pretty evident that many of our keywords are historical. We need to review and the most egregious cases.  There are problems associated with changing (e.g running .pf files on old versions of the code) and problems of confusion for ourselves and new users (with some of them).
@@ -9,4 +11,6 @@ One point to make about this is that python (at least with modern versions of re
 Directory structure:  The directory stucture we need for users with an examples subdirectoryy is needed for users and this is not what we have.  
 
 py_progs is a special case.  it's not obvious to ksl how to change anything in py_progs and it is also not clear to me what programs we want there.  
+
+We need to figure out how we want to support python and in particular early users.
 
