@@ -99,7 +99,7 @@ This can be useful if someone has fixed something you now want to use. This shou
 
 ```
 git checkout branch_name
-git remote add upstream     # only necessary the first time
+git remote add upstream https://github.com/agnwinds/python  # only necessary the first time
 git pull upstream dev
 ```
 
