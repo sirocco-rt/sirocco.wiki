@@ -75,8 +75,9 @@ git push origin dev
 ```
 git checkout dev
 git branch wonderful
-*Make and test changes*
-git branch dev
+git checkout wonderful
+*Make and test changes in wonderful*
+git checkout dev
 git merge wonderful
 *Resolve any problems*
 git commit -am 'Description of changes'
