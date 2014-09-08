@@ -73,6 +73,7 @@ git push origin dev
 **Make a major change*
 
 ---
+
 git checkout dev
 git branch wonderful
 Make and test changes
@@ -81,7 +82,7 @@ git merge wonderful
 Resolve any problems
 git commit -am 'Description of changes'
 git push origin dev
-gid branch -d wonderful
+git branch -d wonderful
 ---
 
 **Create a file:**
