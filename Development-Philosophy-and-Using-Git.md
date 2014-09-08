@@ -69,7 +69,9 @@ git checkout dev
 git commit -am 'I made a small change'
 git push origin dev
 ```
+
 **Make a major change*
+
 ---
 git checkout dev
 git branch wonderful
