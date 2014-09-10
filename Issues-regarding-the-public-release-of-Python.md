@@ -6,11 +6,15 @@ Use of github:  There are alternatives to using github that would split the issu
 
 Naming of keywords: It's pretty evident that many of our keywords are historical. We need to review and the most egregious cases.  There are problems associated with changing (e.g running .pf files on old versions of the code) and problems of confusion for ourselves and new users (with some of them).
 
+There are places, e.g in the setting of the inner wind and outer wind diameter that these are effectively in units of rstar, which can be odd.  Except for mass accretion and mass loss rates, it might be better to simply use cgs units, because we want our inputs to apply equally well to all sorts of systems.  Action - Decide on this.
+
 One point to make about this is that python (at least with modern versions of readpar) only reads up to the first (.  This means we can change the hints without worries about backward compatibility.
 
 Directory structure:  The directory stucture we need for users with an examples subdirectoryy is needed for users and this is not what we have.  
 
 py_progs is a special case.  it's not obvious to ksl how to change anything in py_progs and it is also not clear to me what programs we want there.  
+
+
 
 We need to figure out how we want to support python and in particular early users.
 
