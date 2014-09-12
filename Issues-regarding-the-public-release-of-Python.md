@@ -14,6 +14,21 @@ Directory structure:  The directory stucture we need for users with an examples 
 
 py_progs is a special case.  it's not obvious to ksl how to change anything in py_progs and it is also not clear to me what programs we want there.  
 
+ksl - my current take on this is
+
+python
+* bin - all executables, with python scripts linked from py_progs
+* data - All atomic data.  Modify the read files so that paths to individual stellar models, etc are relative to the location of the masterfile
+* py_progs - single directory, which must be put in PYTHONPATH, so that only this directory needs to be in PYTHONPATH
+* lib - libraries created in the compilation process
+* examples -- for users
+* software  - all external software needed, except python packages like astro_py which we assume users installed
+* test_suite - canned series of tests
+
+
+
+
+
 
 
 We need to figure out how we want to support python and in particular early users.
