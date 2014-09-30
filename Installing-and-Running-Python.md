@@ -15,6 +15,7 @@ You then need to cd to the new directory and set your environment variables
     
     $ export PYTHON=/path/to/python/
     $ cd $PYTHON 
+    $ ./configure   # Checks whether mpcc or gcc can be used to compile python
     $ make install
     $ make clean            # this can take a while, cleaning gsl is a little laborious
 
