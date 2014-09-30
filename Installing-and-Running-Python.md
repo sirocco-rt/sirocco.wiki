@@ -28,6 +28,8 @@ note that export syntax is for bash- for csh use
 
 Once you have a directory /path/to/python/ which contains the structure, place the unpacked tar.gz python source folder under /path/to/python/progs/
 
+?? Is there a ./configure that needs adding here ??
+
     $ export PYTHON = /path/to/python/
     $ cd $PYTHON 
     $ make GIT=False install
