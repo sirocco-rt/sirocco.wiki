@@ -1,76 +1,50 @@
 What machines will python run on? We have run python on Sun Unix, on various version of Redhat linux, and on MAC OSX (Tiger --> Mountain Lion). It is compiled using mpicc, with an option to compile with gcc. It uses the Gnu Scientific Libraries (gsl)
 
-This more or less works in the structure branch, which has a makefile and install.txt, but requires a release of Python76b to work. once this is done I will finalise this.
 
+## Installation
 
-### Retrieving the software the first time:
-Python and the various routines associated are set up in a self-contained directory structure. The basic directory structure and the data files that one needs to run Python need to be retrieved (and most likely recompiled).  
+Python and the various routines associated are set up in a self-contained directory structure. The basic directory structure and the data files that one n$
 
+If you want to obtain a stable (!) release, go to the [Releases](https://github.com/agnwinds/python/releases) page.
 
-**If you have git installed:** To obtain the directory structure, simply retrieve it using git as follows to clone the directory structure:
+If you want to download the latest dev version, you can zip up the git repository by clicking on the zip icon to the right of the GitHub page. Aternativel$
 
-    $ git clone https://github.com/agnwinds/python.git -b structure
+    $ git clone https://github.com/agnwinds/python.git
 
-You then need to cd to the new directory and set your environment variables
-    
-    $ export PYTHON=/path/to/python/
-    $ cd $PYTHON 
-    $ ./configure   # Checks whether mpcc or gcc can be used to compile python
-    $ make install
-    $ make clean            # this can take a while, cleaning gsl is a little laborious
+If you anticipate contributing to development we suggest Forking the repository and submitting pull requests with any proposed changes.
 
-note that export syntax is for bash- for csh use 
-  
-    $ setenv PYTHON /path/to/python/
-
-
-**Without git:** Use the ZIP function under the [structures](https://github.com/agnwinds/python/tree/structure "Structure") branch, and then download .tar.gz versions of the python source under [releases](https://github.com/agnwinds/python/releases).
-
-Once you have a directory /path/to/python/ which contains the structure, place the unpacked tar.gz python source folder under /path/to/python/progs/
-
-?? Is there a ./configure that needs adding here ??
+Once you have the files, you need to cd to the new directory and set your environment variables
 
     $ export PYTHON = /path/to/python/
-    $ cd $PYTHON 
-    $ make GIT=False install
-    $ make clean
-    $ cd progs/python_xx #replace xx  version you download
-    $ make clean
-    $ make CC=gcc python       # if you want to use mpicc, ignore the CC=gcc
+    $ cd $PYTHON
+    $ ./configure
+    $ make install
     $ make clean
 
-Again, for csh use 
-  
+note that export syntax is for bash- for csh use
+
     $ setenv PYTHON /path/to/python/
 
-As you can tell, the git install is simpler!
+Atomic data is stored in our [data repository](https://github.com/agnwinds/data) with it's own releases page. one should unzip these files and place them $
 
-### Setting up environment variables
-The only environment variables that is needed is to define PYTHON. For bash or sh users simply place the following:
+## Running python
 
-    export PYTHON=/path/to/python/
+To run python you need to add the following to your $PATH variable:
 
-where $HOME is you would modify $HOME to read something else if you are not installing putting this in your top level directory. You also need to add $PYTHON/bin to your path, e.g::
+    $PYTHON/bin
 
-    PATH = $PATH:$PYTHON/bin
-
-for c shell, use the following commands
-
-    setenv PYTHON /path/to/python/
-    setenv PATH "${PATH}:${PYTHON}"
-
-### Running Python
-
-Once you have added PYTHON to your path, copy the script Setup_Py_Dir to $PYTHON/bin/:
-
-    $ cp $PYTHON/py_progs/setup_scripts/Setup_Py_Dir $PYTHON/bin
-
-Then go to a directory where you want to do a run with parameter file root.pf
+You can then setup your symbolic links by running
 
     $ Setup_Py_Dir
+
+and run the code by typing, e.g.
+
     $ py root.pf
 
-The code will now run!
+
+Please see the [wiki](https://github.com/agnwinds/python/wiki/Installing-and-Running-Python) and docs folder for how to use the code.
+
+Any comments, email jm8g08@soton.ac.uk or long@stsci.edu.
 
 
 ### Directory structure
@@ -87,24 +61,11 @@ The python directory structure is fairly simple:
 
 
 
-### OLD: Now done in Makefile. Compiling python and the libraries which python needs
-
-The Makefile installation has been tested on Linux and Mac OSX systems.
-
-It may or may not be necessary to recompile python and the associated programs on your machine depending on how closely it matches the linux cluster at STScI . This section describes how to do a clean install on your machine.
 
 
 
 
-
-
-
-
-
-
-
-
-
+OLD INSTRUCTIONS:
 
 * **Compile Bill Pence's cfitsio library**
 Cfitsio is a a c library for reading and writing fits files. It is used in python by the routine py_wind. Newer versions of the library can be found here
