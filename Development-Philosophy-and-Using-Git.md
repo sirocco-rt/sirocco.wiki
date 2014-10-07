@@ -118,3 +118,13 @@ git remote add upstream https://github.com/agnwinds/python  # only necessary the
 git pull upstream dev
 ```
 
+**Rename a branch, locally and remotely**
+
+```
+git branch -m dev dev-old       # rename dev locally
+git push origin :master         # delete dev remotely
+git push origin dev-old         # create master-old on remote
+
+git checkout -b dev             # create a new local dev
+git push remote dev             # create dev on remote
+```
