@@ -29,7 +29,7 @@ Atomic data is stored in our [data repository](https://github.com/agnwinds/data)
 
 A development user may want to work on atomic data as part of their work, and pull in changes as they are made, in which case we recommend cloning the data repository:
 
-$ cd $PYTHON; git clone https://github.com/agnwinds/data data
+    $ cd $PYTHON; git clone https://github.com/agnwinds/data data
 
 ## Running python
 
