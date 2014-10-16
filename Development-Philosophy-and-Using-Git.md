@@ -131,7 +131,9 @@ git push remote dev             # create dev on remote
 
 **Access Old Versions of Python: pre 78a**
 
-One could also do this by downloading them from the Releases page.
+Prior to Python 78b, the git repository was structured in a different way. This makes checking out old versions a little awkward, but the following set of commands will do it. Note that we need to clone a branch of the repository which contains all the old versions in their old formats and put this at a lower level than the source folder.
+
+You will also need to install kpar as a library for versions pre 76b. There is a version on the releases page. 
 
 ```
 mkdir $PYTHON/progs         # call this what you like, e.g. I call mine old_source. Don't track this with git!
@@ -142,4 +144,7 @@ git checkout v58                        # vXX checks out Python XX
 make python
 ```  
 
+One could also do this by downloading the tarballs from the Releases page.
+
+I also plan on making a branch such as benchmark_versions which archives some of the important versions in the current directory style.
              
