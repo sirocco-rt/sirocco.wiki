@@ -128,3 +128,18 @@ git push origin dev-old         # create master-old on remote
 git checkout -b dev             # create a new local dev
 git push remote dev             # create dev on remote
 ```
+
+**Access Old Versions of Python: pre 78a**
+
+One could also do this by downloading them from the Releases page.
+
+```
+mkdir $PYTHON/progs         # call this what you like, e.g. I call mine old_source. Don't track this with git!
+cd $PYTHON/progs                        
+git clone https://github.com/agnwinds/python -b old_versions     # clone the 'old versions' branch   
+cd python              
+git checkout v58                        # vXX checks out Python XX
+make python
+```  
+
+             
