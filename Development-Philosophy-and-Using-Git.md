@@ -3,46 +3,6 @@
 Git is a version control system. Github provides web hosting, issue tracking and collaborative support for git repositories. [This](http://git-scm.com/docs/gittutorial) tutorial should be consulted. 
 
 
-### Git Terminology
-
-The terminology associated with git can be confusing. 
-
-Basic Setup
-```
-Repository (repo): The database storing the files.
-Server: The computer storing the repo.
-Client: The computer connecting to the repo.
-Working Set/Working Copy: Your local directory of files, where you make changes.
-Trunk/Main: The primary location for code in the repo. Think of code as a family tree — the trunk is the main line.
-```
-Basic Actions
-```
-Add: Put a file into the repo for the first time, i.e. begin tracking it with Version Control.
-Revision: What version a file is on (v1, v2, v3, etc.).
-Head: The latest revision in the repo.
-Commit: commit your changes to the local repository
-Push: push any commits or files to the remote repository
-Pull: The opposite of push. Should be done whenever you want to get changes from the GitHub site.
-Check out: Download a file from the repo.
-Revert: Throw away your local changes and reload the latest version from the repository.
-```
-Advanced Actions
-
-```
-Branch: Create a separate copy of a file/folder for private use (bug fixing, testing, etc). Branch is both a verb (“branch the code”) and a noun (“Which branch is it in?”).
-Diff/Change/Delta: Finding the differences between two files. Useful for seeing what changed between revisions.
-Merge (or patch): Apply the changes from one file to another, to bring it up-to-date. For example, you can merge features from one branch into another. 
-Conflict: When pending changes to a file contradict each other (both changes cannot be applied).
-Resolve: Fixing the changes that contradict each other and checking in the correct version.
-Locking: Taking control of a file so nobody else can edit it until you unlock it. Some version control systems use this to avoid conflicts.
-Breaking the lock: Forcibly unlocking a file so you can edit it. It may be needed if someone locks a file and goes on vacation (or “calls in sick” the day Halo 3 comes out).
-Check out for edit: Checking out an “editable” version of a file. Some VCSes have editable files by default, others require an explicit command.
-```
-
-
-
-
-
 
 ### Development Philosophy
 
@@ -147,4 +107,40 @@ make python
 One could also do this by downloading the tarballs from the Releases page.
 
 I also plan on making a branch such as benchmark_versions which archives some of the important versions in the current directory style.
+
+### Git Terminology
+
+The terminology associated with git can be confusing. 
+
+Basic Setup
+```
+Repository (repo): The database storing the files.
+Server: The computer storing the repo.
+Client: The computer connecting to the repo.
+Working Set/Working Copy: Your local directory of files, where you make changes.
+Trunk/Main: The primary location for code in the repo. Think of code as a family tree — the trunk is the main line.
+```
+Basic Actions
+```
+Add: Put a file into the repo for the first time, i.e. begin tracking it with Version Control.
+Revision: What version a file is on (v1, v2, v3, etc.).
+Head: The latest revision in the repo.
+Commit: commit your changes to the local repository
+Push: push any commits or files to the remote repository
+Pull: The opposite of push. Should be done whenever you want to get changes from the GitHub site.
+Check out: Download a file from the repo.
+Revert: Throw away your local changes and reload the latest version from the repository.
+```
+Advanced Actions
+
+```
+Branch: Create a separate copy of a file/folder for private use (bug fixing, testing, etc). Branch is both a verb (“branch the code”) and a noun (“Which branch is it in?”).
+Diff/Change/Delta: Finding the differences between two files. Useful for seeing what changed between revisions.
+Merge (or patch): Apply the changes from one file to another, to bring it up-to-date. For example, you can merge features from one branch into another. 
+Conflict: When pending changes to a file contradict each other (both changes cannot be applied).
+Resolve: Fixing the changes that contradict each other and checking in the correct version.
+Locking: Taking control of a file so nobody else can edit it until you unlock it. Some version control systems use this to avoid conflicts.
+Breaking the lock: Forcibly unlocking a file so you can edit it. It may be needed if someone locks a file and goes on vacation (or “calls in sick” the day Halo 3 comes out).
+Check out for edit: Checking out an “editable” version of a file. Some VCSes have editable files by default, others require an explicit command.
+```
              
