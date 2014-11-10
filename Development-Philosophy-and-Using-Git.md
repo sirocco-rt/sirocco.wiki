@@ -21,6 +21,16 @@ Perhaps you want to hack the code to turn something off to test something, or ad
 
 ### How To
 
+**Pull in changes from dev branch in the main repository into a branch in your forked repository:**
+
+This can be useful if someone has fixed something you now want to use. This should also be done **very regularly** in the dev branch of a fork.
+
+```
+git checkout branch_name
+git remote add upstream https://github.com/agnwinds/python  # only necessary the first time
+git pull upstream dev
+```
+
 **Make a minor change:**
 
 ```
@@ -31,6 +41,18 @@ git push origin dev
 ```
 
 **Make a major change**
+
+Using fork & pull method:
+
+```
+git checkout dev
+git branch wonderful
+git checkout wonderful
+*Make and test changes in wonderful*
+*open pull request to merge changes into dev branch*
+```
+
+directly to dev (not advised):
 
 ```
 git checkout dev
@@ -56,27 +78,6 @@ git commit -am 'Created file'
 git push origin branch_name
 ```
 
-
-**Create a folder in the stucture branch:**
-
-```
-git checkout structure
-mkdir new_folder
-touch new_folder/new_file.txt
-git add new_folder            # means that every file in the folder not covered by .gitignore will be tracked by git
-git commit -am 'I created a new folder and file'
-git push origin structure
-```
-
-**Pull in changes from dev branch in the main repository into a branch in your forked repository:**
-
-This can be useful if someone has fixed something you now want to use. This should also be done **very regularly** in the dev branch of a fork.
-
-```
-git checkout branch_name
-git remote add upstream https://github.com/agnwinds/python  # only necessary the first time
-git pull upstream dev
-```
 
 **Rename a branch, locally and remotely**
 
