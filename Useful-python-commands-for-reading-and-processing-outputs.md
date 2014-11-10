@@ -1,3 +1,10 @@
+The py_progs folder contains some programs for reading outputs. Add the py_progs folder to your $PYTHONPATH. you might want to import the following modules:
+
+    import py_read_output as rd
+    import py_plot_output as plot
+    import pylab as p
+    import py_plot_util as util
+
 ### Astropy
 
 To read ASCII outputs, Python mostly uses the astropy.io.ascii module. To install astropy type
@@ -6,6 +13,8 @@ To read ASCII outputs, Python mostly uses the astropy.io.ascii module. To instal
 
 or visit the [astropy website](http://www.astropy.org/)
 
+### Reading Spectra
+
 With the new (as of November 2014) file formats which are consistent with astropy, one can read a spectrum, or spec_tot file with the following commands
 
     from astropy.io import ascii
@@ -13,36 +22,45 @@ With the new (as of November 2014) file formats which are consistent with astrop
 
 one can then a spectrum with the column headings, e.g.
 
-    plot(spectrum["Lambda"], spectrum["A10P0.50"])
+    p.plot(spectrum["Lambda"], spectrum["A10P0.50"])
 
 and view the column headings with 
 
     print s.colnames                      
 
-
-### Using py_read_output.py
-
-Alternatively, the py_progs folder contains some programs for reading outputs. Add the py_progs folder to your $PYTHONPATH and import the module:
-
-    import py_read_output as rd
-
-**Read a spectrum:** Reads into an astropy.table.table.Table object
+Alternatively, use the py_read_output module to read into an astropy.table.table.Table object
 
     spectrum = rd.read_spectrum(filename)
 
-one can then plot a spectrum as above
+one can then plot a spectrum as above, or use  py_plot_output to make a standard plot from an astropy.table.table.Table object:
 
-    plot(spectrum["Lambda"], spectrum["A10P0.50"])
+    plot.make_spec_plot(spectrum)
 
-**Read a wind file:** Returns masked arrays
+### Reading Wind properties
 
-    x,z,ne = rd.read_pywind("sv.ne.dat")
+To read a wind file, you first need to have compiled py_wind. You can then run this from a python shell to generate a complete summary of wind properties by typing
+
+    util.gen_pywind_summary(filename)
+
+you can then read the data from filename.complete into an astropy Table
+
+    data = rd.read_pywind(filename)
+
+and reshape into a masked array for a given colname, e.g. ne or lum_lines
+
+    x,z,ne = util.wind_to_masked (data, "ne")
 
 contour plots can then be created with 
 
-    contourf(z,x,ne)      # note that contourf takes z as first argument
+    p.contourf(z,x,np.log10(ne))      # note that contourf takes z as first argument
 
-**Read a parameter file:** Reads into a dictionary object
+Alternatively, running the following will make a standard set of contourf plots for the user
+
+    plot.make_wind_plot(data, filename, var = ["ne", "te", "tr", "IP", "nphot", "v", "w", "ionc4"], shape=(4,2) )
+
+and if data is set to Nonetype then the program will actually run py_wind and read in filename.complete for you.
+
+### Read a parameter file
 
     pf = rd.read_pf("sv")
 
