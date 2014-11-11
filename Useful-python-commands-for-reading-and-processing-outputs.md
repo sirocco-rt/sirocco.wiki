@@ -34,13 +34,13 @@ Alternatively, use the py_read_output module to read into an astropy.table.table
 
 one can then plot a spectrum as above, or use  py_plot_output to make a standard plot from an astropy.table.table.Table object:
 
-    plot.make_spec_plot(spectrum)
+    plot.make_spec_plot(spectrum, filename)
 
 ### Reading Wind properties
 
 To read a wind file, you first need to have compiled py_wind. You can then run this from a python shell to generate a complete summary of wind properties by typing
 
-    util.gen_pywind_summary(filename)
+    util.get_pywind_summary(filename)
 
 you can then read the data from filename.complete into an astropy Table
 
