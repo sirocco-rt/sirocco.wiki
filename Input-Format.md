@@ -1,6 +1,40 @@
-This page will be a description of Python inputs.
+ksl is repurposing this page so that it is a discussion of what to do about inputs in python.  I've put it on the wiki, because I would like everyone to be able to edit what's here until we reach some agreement on how to proceed
 
-Python basically uses a keyword value ascii file for inputs.  There also a number of command line switches that can affect how the program is run.
+History:  The current input routines are in the routine rdpar.c.  They allow for inputs from the command line and for inputs from a command file.  This input has been part of Python since it was originally written (and has been used more generally by ksl for other c-programs he has written since the early 80s.  The idea for rdpar comes from a routine which was written by folks at CfA for use with the Einstein Observatory.
+
+Statement of the problem:  (This is important.  We need to agree on what the problem, and ksl thinks it would be good if each of us stated the problem in his own way.)
+
+ksl:  From my perspective, the main issue is that with domains we need to be doing an number of experiment with rearranging/adding and changing our input variables and we need an input system where we can do this which makes it as easy as possible to run older .pf files. For example, it would be helpful if when we add a variable, we do not need edit by hand all of the remainder of the inputs in a parameter file, but could still be read.  It would also be helpful if simply rearranging the variables could be done handled within Python itself.  We also need to be able handle optional/advanced variable more cleanly that we can at present.
+
+rdpar - pros and cons
+
+Pros
+* One can enter all of the inputs interactively from the command line
+* All of the information needed to run a model is stored in a file and hence it is easy to rerun models
+* To add an input, one only needs to modify the appropriate section of python.  (One does not have to "register" the variable in a different database")
+
+Cons
+* Awkward to deal with inputs associated with hidden variables
+* When inputs are rearranged, all of the input files have to be updated
+
+What do other scientific packages of similar complexity do
+
+TLUSTY/SYNSPEC - The routines read the primary input from a file that has to be constructed by the user.  The file is read from the command line as fort.5.  Various subsidiary (atomic data) are read in based on what is in the fort.t file.  There is a separate file which is used to change some of the internal defaults in the program that is written in a keyword=value type format and parsed.  In terms of python, this would be used for setting a lot of parameters that seldom change, like for example ionization_mode.
+
+Cloudy - Cloudy is rather similar to TLUSY/SYNSPEC in a way.  It locks for an initialization file in the directory to set defaults, and then a usually shorter file is read from the command line.  
+
+iraf/ciao - Both iraf and ciao effectively store input variables in a file that is set-up when the program is invoked the first time with pure defaults. There are routines in that operate on these files that can restore the defaults, or which allow the user to edit them.  Once you have the values that one wants, you can run the program either directly from the graphical routine, or from the command line.  Various parameters can be designated as sufficiently important, that in normal operation you are queried about them even if you initiate the routine from the command line.  This is something one can override. Generally, speaking the idea for all of these routines is that most of the input variables will be the same for a project, and that only a few will be changed each time the program is run.  
+
+Possible improvements to rdpar
+
+* Make it recursive (so that the order of variables is changed) and old parameter file would still work.  Presumably one would write a new parameter file with the variables in the changed order
+* Make it recursive but mark a particular line as having been used when it is.  This might be helpful in situations where there are multiple domains of the same type
+* Read advanced/optional commands from a separate file.  (One way to do this would be to pre-pend something, such as $ to the name field of an advanced command so that it would be rdint("$whatever",&i))
+
+
+
+
+
 
 
 
