@@ -51,6 +51,26 @@ To implement a power law model into a stellar wind model one would have to modif
 
 rdpar:  The change would be straightforward.  It just amounts to changing the comment part of the current rdpar statement of choices for stellar spectra, and instead of asking for the temperature, asking for the power law index.  
 
+JSON: ?
+
+# Create a 2 component wind - say a fast inner wind and a slow outer wind, with full flexibility in terms of defining the wind parameters.
+
+## What would be required to make this change
+
+This is almost solely a matter currently of defining the domains.  No other changes to the program are required.  
+
+### How the change would be implemented from an IO perspective
+
+Currently the KWD and SV wind variables are read in from routines like get_sv_wind_params, which accept the domain number as a variable.  There is what functions as a steering routine called get_wind_params.  As a result, to get the variables in place, one simply has to define a new global model, e.g 2comp_wind and add logic within get_wind_params to "ask" what types of winds one wants and to called the underlying routines get_sv_wind_params or whatever.  If one wanted to generate two sv winds for two different zones, the rdpar file would end up with two sets of variables with the same names defining the wind.
+
+JSON:
+
+
+
+
+
+
+
 
 
 
