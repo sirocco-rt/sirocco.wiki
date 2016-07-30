@@ -6,6 +6,9 @@ Statement of the problem:  (This is important.  We need to agree on what the pro
 
 ksl:  From my perspective, the main issue is that with domains we need to be doing an number of experiment with rearranging/adding and changing our input variables and we need an input system where we can do this which makes it as easy as possible to run older .pf files. For example, it would be helpful if when we add a variable, we do not need edit by hand all of the remainder of the inputs in a parameter file, but could still be read.  It would also be helpful if simply rearranging the variables could be done handled within Python itself.  We also need to be able handle optional/advanced variable more cleanly that we can at present.
 
+
+
+
 rdpar - pros and cons
 
 Pros
@@ -30,6 +33,23 @@ Possible improvements to rdpar
 * Make it recursive (so that the order of variables is changed) and old parameter file would still work.  Presumably one would write a new parameter file with the variables in the changed order
 * Make it recursive but mark a particular line as having been used when it is.  This might be helpful in situations where there are multiple domains of the same type
 * Read advanced/optional commands from a separate file.  (One way to do this would be to pre-pend something, such as $ to the name field of an advanced command so that it would be rdint("$whatever",&i))
+
+
+## Use cases
+
+### Add a power law spectrum to a stellar model
+
+What would be required to make this change
+
+Most of the photon generation is carried out with photon_gen.c.  For a star there are two separate routines, star_init and photon_gen_star.  (Essentially all radiation sources, the AGN, the Boundary Layer and the disk contain analogous routines).  The first routine determines how many photons to generate from the luminosity with an interval; the second actually generates the photons.  The choice of spectral type for photons to be generate is contained in the geo.star_spectype and geo.star_ion_spectype (one is for the choice during the ionization cycle and one is for the spectral cycle)  
+
+Currently power law spectra are generated only for agn.  The actual generation of photons is done by a routine get_rand_pow which generates a single power law photon given the frequency range and the power law index (There are also analogous routines for broken power laws).  
+
+To implement a power law model into a stellar wind model one would have to modify star_init and photon_gen_star to accept the extra options and then provide the variables that describe the power law (or broken power law).  This means adding an extra choice for geo.star_spectype and geo.star_ion_spectype and adding extra variables into geo.
+
+How the change would be implemented from an IO perspective
+
+rdpar:  The change would be straightforward.  It just amounts to changing the comment part of the current rdpar statement of choices for stellar spectra, and instead of asking for the temperature, asking for the power law index.  
 
 
 
