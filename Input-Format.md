@@ -35,11 +35,11 @@ Possible improvements to rdpar
 * Read advanced/optional commands from a separate file.  (One way to do this would be to pre-pend something, such as $ to the name field of an advanced command so that it would be rdint("$whatever",&i))
 
 
-## Use cases
+# Use cases
 
-### Add a power law spectrum to a stellar model
+## Add a power law spectrum to a stellar model
 
-What would be required to make this change
+### What would be required to make this change
 
 Most of the photon generation is carried out with photon_gen.c.  For a star there are two separate routines, star_init and photon_gen_star.  (Essentially all radiation sources, the AGN, the Boundary Layer and the disk contain analogous routines).  The first routine determines how many photons to generate from the luminosity with an interval; the second actually generates the photons.  The choice of spectral type for photons to be generate is contained in the geo.star_spectype and geo.star_ion_spectype (one is for the choice during the ionization cycle and one is for the spectral cycle)  
 
@@ -47,7 +47,7 @@ Currently power law spectra are generated only for agn.  The actual generation o
 
 To implement a power law model into a stellar wind model one would have to modify star_init and photon_gen_star to accept the extra options and then provide the variables that describe the power law (or broken power law).  This means adding an extra choice for geo.star_spectype and geo.star_ion_spectype and adding extra variables into geo.
 
-How the change would be implemented from an IO perspective
+### How the change would be implemented from an IO perspective
 
 rdpar:  The change would be straightforward.  It just amounts to changing the comment part of the current rdpar statement of choices for stellar spectra, and instead of asking for the temperature, asking for the power law index.  
 
