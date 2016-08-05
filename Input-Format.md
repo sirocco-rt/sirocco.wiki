@@ -15,6 +15,7 @@ Pros
 * One can enter all of the inputs interactively from the command line
 * All of the information needed to run a model is stored in a file and hence it is easy to rerun models
 * To add an input, one only needs to modify the appropriate section of python.  (One does not have to "register" the variable in a different database")
+* We all understand how it works!
 
 Cons
 * Awkward to deal with inputs associated with hidden variables
