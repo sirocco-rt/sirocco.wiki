@@ -52,7 +52,50 @@ To implement a power law model into a stellar wind model one would have to modif
 
 rdpar:  The change would be straightforward.  It just amounts to changing the comment part of the current rdpar statement of choices for stellar spectra, and instead of asking for the temperature, asking for the power law index.  
 
-JSON: ?
+**JSON:** Conceptually, every object has a source associated with it. Python implements a series of fairly 'standard' types of source- BBs with a given T, power laws with a given set of coefficients. However, their implementation is very different for each type of model. So for .pf files, a star with a BB spectrum is: 
+    System_type(0=star,1=binary,2=agn)   0
+    [...]
+    Star_radiation(y=1)	1
+    [...]
+    Rad_type_for_star(0=bb,1=models)_to_make_wind	0
+    [...]
+    rstar(cm)	1.32e12
+    tstar	42000
+The positioning is important but the rules governing it are unclear, and the relationship between the properties is not made obvious by the formatting either. If we wanted to add an X-Ray power law component to this, we'd need:
+    System_type(0=star,1=binary,2=agn)   0
+    [...]
+    Star_radiation(y=1)	1
+    [...]
+    Rad_type_for_star(0=bb,1=models,2=bb+power_law)_to_make_wind	2
+    [...]
+    rstar(cm)	1.32e12
+    tstar	42000
+    star_power_law_index -0.5
+These components are spread out across the file. Their names aren't internally consistent, and they aren't consistent with the same properties on other objects; knowing how to add an x-ray power law source to an AGN does not really help you add an x-ray power law source to a star. The internal workings of the code are very exposed to the user in the 'rad_type_for_star' line, as this is an internal property that doesn't really relate to the physical system. We do a lot of 'user telling the program what to expect later in the file' (e.g. the "Star_radiation" line) rather than making straightforward associations (e.g. if the user has specified a radiation type, then they want the star to emit radiation). It makes more sense to group the properties in a way that reflects the conceptual hierarchy of the system, and is consistent with how other objects might have their properties managed:
+    "compact object" : {
+        "type" : "star",
+        "temperature" : 42000,
+        "radius" : 1.32e12,
+        "source" : {"type":"black body"}
+    }
+Alternate versions of the "source" and "radius" lines are:
+    "source" : "black body"                               //Only works for BB where T is a property of the CO
+    "source" : {"type":"black body", "temperature":42000} //Can remove T from star properties if not used other than in BB
+    "source" : {"type":"black body", "temperature":42000, "units":"kelvin"} //Units can be optional
+    "source" : {"black body":42000}                       //Can streamline, but no clear units
+    "radius" : {"cm":1.32e12}
+    "radius" : {"value":1.32e12,"units":"cm"}             //Can specify units.
+With a more flexible input format, we could easily accept multiple of these; the {"type":"black body"} and flat "black body" could be aliases, default units could be cm. We could accept multiple types of units for radii, and convert as required internally (e.g. light days, schwartzchild radii) with minimal effort. Now, within this clear framework expanding to allow for a star with a black body and power law component would be simple:
+    "compact object" : {
+        "type" : "star",
+        "temperature" : 42000,
+        "radius" : 1.32e12,
+        "source" : [
+            {"type":"black body"},
+            {"type":"power law", "index": -0.5}
+        ]
+    }
+Under the hood, we see that a BB and PL are requested and use mode 2. If the user specifies a combination that results in a non-existent mode, we can throw an error and ask them to recreate the source block (either on the command line or in the file). However, it does make the structure clearer, and presents our code in a more physically sensible way- and hopefully, this would drive future additions to take place in a way that aligns better with the clear, hierarchical structure rather than as ad-hoc, specific single cases as many features are.
 
 # Create a 2 component wind - say a fast inner wind and a slow outer wind, with full flexibility in terms of defining the wind parameters.
 
@@ -65,7 +108,6 @@ This is almost solely a matter currently of defining the domains.  No other chan
 Currently the KWD and SV wind variables are read in from routines like get_sv_wind_params, which accept the domain number as a variable.  There is what functions as a steering routine called get_wind_params.  As a result, to get the variables in place, one simply has to define a new global model, e.g 2comp_wind and add logic within get_wind_params to "ask" what types of winds one wants and to called the underlying routines get_sv_wind_params or whatever.  If one wanted to generate two sv winds for two different zones, the rdpar file would end up with two sets of variables with the same names defining the wind.
 
 JSON:
-
 
 
 
