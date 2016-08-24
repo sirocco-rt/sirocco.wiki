@@ -166,7 +166,7 @@ The outcome of this is to make the definition of multiple winds muddy, and to ma
                     "dimensions":[100,200]
                 },
                 "launching_radius":
-		[
+                [
                     {"CO_radii":50}, {"CO_radii":75}
                 ],
                 "launching_angles":[70,82],
@@ -187,7 +187,7 @@ The outcome of this is to make the definition of multiple winds muddy, and to ma
                     "dimensions":[100,200]
                 },
                 "launching_radius":
-		[
+                [
                     {"CO_radii":75}, {"CO_radii":100}
                 ],
                 "launching_angles":[70,82],
