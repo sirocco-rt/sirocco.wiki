@@ -117,17 +117,89 @@ This is almost solely a matter currently of defining the domains.  No other chan
 
 Currently the KWD and SV wind variables are read in from routines like get_sv_wind_params, which accept the domain number as a variable.  There is what functions as a steering routine called get_wind_params.  As a result, to get the variables in place, one simply has to define a new global model, e.g 2comp_wind and add logic within get_wind_params to "ask" what types of winds one wants and to called the underlying routines get_sv_wind_params or whatever.  If one wanted to generate two sv winds for two different zones, the rdpar file would end up with two sets of variables with the same names defining the wind.
 
-JSON:
+**JSON:** If we would like to have multiple different domains, the current input format would require us to explicitly specify that we wanted to use domain style X, with Y domains. If these domains are of different types, the formatting would be important. There areb lots of properties labelled 'wind' that are global wind properties (e.g. ionisation mode), and wind-specific properties that would be set per domain that are not labelled as such (e.g. Coord.system).
 
+    Wind_type(0=SV,10=2xSV,11=SV+failed)
+    [...]
+    Wind_ionization(0=on.the.spot,1=LTE,2=fixed,3=recalc_bb,5=recalc_pow,6=pairwise_bb,7=pairwise_pow)    9.0
+    [...]
+    Coord.system(0=spherical,1=cylindrical,2=spherical_polar,3=cyl_var)    1.0
+    wind.radmax(cm)    1e+20
+    Wind.dim.in.x_or_r.direction    100.0
+    Wind.dim.in.z_or_theta.direction    200.0
+    [...Rest of domain 1 wind...]
+    sv.acceleration_length(cm)    1e+19
+    sv.acceleration_exponent    0.6
+    wind.filling_factor(1=smooth,<1=clumped)    0.01
+    Coord.system(0=spherical,1=cylindrical,2=spherical_polar,3=cyl_var)    1.0
+    wind.radmax(cm)    1e+20
+    Wind.dim.in.x_or_r.direction    100.0
+    Wind.dim.in.z_or_theta.direction    200.0
+    [...Rest of domain 2 wind...]
+    sv.acceleration_length(cm)    1e+19
+    sv.acceleration_exponent    0.6
+    wind.filling_factor(1=smooth,<1=clumped)    0.01
 
+The outcome of this is to make the definition of multiple winds muddy, and to make adapting a single-wind model to multiple winds difficult as which entries correspond to a single wind and which to winds in general are not clear. In a json implementation, the user would simply specify what sort of winds they want. Under the hood, the code could then decide which of the Wind_type modes to use, throwing an error if the configuration the user requests is not supported. The domain functionality should, however, mean that this is not a concern. So, for example, a 2-component SV wind would be implemented as:
+    "simulation_parameters":
+    {
+        "ionisation_mode":"Macro-atom",
+        "atomic_data":"FILENAME",
+    },
+    "compact_object":
+    {
+        "class":"AGN",
+        "radius": 8.85667e14,
+        "disk":
+        {
+            "radius":1e17,					
+            "wind":[
+            {
+                "type":"SV",
+                "outflow_rate":2,
+                "filling_factor":0.1,
+                "temperature":10000,
+                "geometry":
+                {
+                    "coordinates":"cylindrical",
+                    "dimensions":[100,200]
+                },
+                "launching_radius":
+		[
+                    {"CO_radii":50}, {"CO_radii":75}
+                ],
+                "launching_angles":[70,82],
+                "maximum_radius":1e20,
+                "source":"plasma",
+                "acceleration_length":1e19,
+                "acceleration_exponent":0.5,
+                "v_infinity":1.0
+            },
+            {
+                "type":"SV",
+                "outflow_rate":3,
+                "filling_factor":0.1,
+                "temperature":10000,
+                "geometry":
+                {
+                    "coordinates":"cylindrical",
+                    "dimensions":[100,200]
+                },
+                "launching_radius":
+		[
+                    {"CO_radii":75}, {"CO_radii":100}
+                ],
+                "launching_angles":[70,82],
+                "maximum_radius":1e20,
+                "source":"plasma",
+                "acceleration_length":1e20,
+                "acceleration_exponent":0.6,
+                "v_infinity":1.0
+            }]
+        }
+    }
 
-
-
-
-
-
-
-
+This setup makes it easy to see where a wind begins and ends, and makes copy-pasting winds between models easy. Determining how many domains are needed can be done in a preprocessing stage, and then each wind object can simply be parsed and processed independently. It also makes it easy to expand winds; should we want them to have different ionisation modes (e.g. to neglect macro-atoms in those areas where matom processes are unimportant, or change the wind composition in different regions).
 
 
 
