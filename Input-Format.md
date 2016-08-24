@@ -141,6 +141,7 @@ Currently the KWD and SV wind variables are read in from routines like get_sv_wi
     wind.filling_factor(1=smooth,<1=clumped)    0.01
 
 The outcome of this is to make the definition of multiple winds muddy, and to make adapting a single-wind model to multiple winds difficult as which entries correspond to a single wind and which to winds in general are not clear. In a json implementation, the user would simply specify what sort of winds they want. Under the hood, the code could then decide which of the Wind_type modes to use, throwing an error if the configuration the user requests is not supported. The domain functionality should, however, mean that this is not a concern. So, for example, a 2-component SV wind would be implemented as:
+
     "simulation_parameters":
     {
         "ionisation_mode":"Macro-atom",
