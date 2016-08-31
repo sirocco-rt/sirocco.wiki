@@ -79,6 +79,7 @@ Some properties, like distances, should support a range of input formats. The to
         * `type`: "Log"/"Logarithmic"/"Logarithmic Bands"
         * `energy_range`: [float, float] in eV
         * `bands`: int, default 5
+
 Are any of these modes deprecated?
 * `observers`: [] of float angles or objects made up of
     * `angle`: float
@@ -136,4 +137,5 @@ Are any of these modes deprecated?
     * `luminosity`: float, required for AGN/BL
     * `radius`: float, optional, for spherical sources. Defaults to parent radius.
     * `lamp_post_height`: float, optional, for lamp-posts. Overrides radius.
+
 Due to the slightly idiosyncratic nature of Python, a system with an AGN and BL would be expressed in the input file straightforwardly as array of sources, one PL for the boundary layer and one regular AGN, but require converting into an AGN & BL under the hood.
