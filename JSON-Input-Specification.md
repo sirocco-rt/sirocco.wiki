@@ -14,7 +14,7 @@ This is the development page for the alternate .JSON input file format for Pytho
 * `ionisation_cycles`: Int
 * `spectral_cycles`: Int
 * `adiabatic_transfer`: Bool, default *true*. Replacement for `Thermal_balance_options(0=everything.on,1=no.adiabatic)`
-* `ionisation_mode`: Char. Can be either a filename for a fixed concentration, or
+* `ionisation_mode`: Char. Can be either a filename for a fixed concentration, or one of the options below which correlate to the old number options as
     * 1 ="OTS"/"On The Spot"
     * 2 = "LTE"/"Local Thermodynamic Equilibrium"
     * 3 = "recalc_bb"/"recalculate_bb"/"ML"/"Mazzali Lucy"
@@ -38,3 +38,102 @@ This is the development page for the alternate .JSON input file format for Pytho
         * "Simple"
         * "Full"/*true*
 
+# VALUE TYPES
+Some properties, like distances, should support a range of input formats. The top of an input file should probably have a comment that makes this explicit.
+* **Distances**:
+    * `value`: Assumed to be in cm
+    * `{"cm":value}`: Value in cm
+    * `{"ly":value}`/{"light years":value}`: Value in ly
+    * `{"radii":value}`: Value in multiples of the radius of whatever the current object is (if it has one).
+    * `{"co_radii":value}`: Value in multiples of the radius of the compact object of the model
+    * `{"disk_radii":value}`: Value in multiples of the inner radius of the disk. Object must be a child of the disk.
+* **Times**:
+    * `value`: Assumed to be in s
+    * `{"s":value}`/`{"seconds":value}`: Value in seconds
+    * `{"h":value}/`{"hours":value}`: Value in hours
+* **Masses**:
+    * `value`: Assumed to be in msol
+    * `{"msol":value}`: Value in solar masses
+    * `{"g":value}`/`{"grams":value}`: Value in grams
+    * `{"kg":value}`/`{"kilograms":value}`: Value in kilograms
+
+# SPECTRUM
+* `spectral_range`: float(2). 
+* `live_or_die`: bool, default *false*
+* `photon_sampling`: Char. Names and how they link to the old number system are
+    * 0 = "Temperature"
+    * 1 = "Range"
+    * 2 = "CV"
+    * 3 = "YSO"
+    * 4 = User-defined bands:
+        * `type`: "Bands"
+        * `energy_range`: [float, float] in eV
+        * `band_bounds`: [] of floats in eV
+        * `band_fractions`: [] of floats, total to <1
+    * 5 = Cloudy mode:
+        * `type`: "Cloudy"
+        * `energy_range`: [float, float] in eV
+    * 6 = "Balance"
+    * 7 = "AGN"
+    * 8 = Logarithmic bands:
+        * `type`: "Log"/"Logarithmic"/"Logarithmic Bands"
+        * `energy_range`: [float, float] in eV
+        * `bands`: int, default 5
+Are any of these modes deprecated?
+* `observers`: [] of float angles or objects made up of
+    * `angle`: float
+    * `phase`: float, default 0
+    * `max_scatters`: int, default not applied
+
+# REVERBERATION
+* `mode`: char
+    * "Simple"
+    * "Wind"
+    * "Matom"/"Macro-atom"
+* `bins`: int, required with Wind/Matom
+* `zero_disk_lags`: bool, default *false*
+* `macro_atom_lines`: [] of objects
+    * `atom`: int
+    * `ion`: int
+    * `level_upper`: int
+    * `level_lower`: int
+* `vtk_output_bins`: int, default 0/no vtk output
+* `track_cells`:[] of [float x, float z] 
+
+# DIAGNOSTICS
+* `standard_care_factors`: bool, default *true*
+* `save_cell_statistics`: bool, default *false*
+* `ispy_mode`: bool, default *false*
+* `track_resonant_scatters`: bool, default *false*
+* `keep_ion_cycle_windsaves`: bool, default *false*
+* `save_extract_photons`: bool, default *false*
+* `print_windrad_summary`: bool, default *false*
+* `print_dvds_info`: bool, default *false*
+
+# COMPACT OBJECT
+* `class`: char
+    * 0 = "Star"
+    * 1 = "Binary"
+    * 2 = "AGN"
+* `mass`: float
+* `mass_secondary`: float, required for binary
+* `period`: float, required for binary
+* `radius`: float
+* `temperature`: float, required for Star/Binary
+* `source`: object or array of objects. 
+    * `type`: 
+        * 0 = "BB"/"Black body"
+        * 1 = "Models"
+        * 2 = "Uniform"
+        * 3 = "PL"/"Power law"
+        * 4 = "CL"/"CL Tab"/"Cloudy"/"Cloudy Table"
+        * 5 = "Brehm"/"Brehmstrahlung"
+    * `type_spectral`: as type
+    * `temperature`: float, required for BB/Brehm
+    * `index`: float, required for PL/Brehm
+    * `cutoff`: float, optional for PL
+    * `energy_range`: [float, float] in eV, required for Cloudy
+    * `luminosity`: float, required for AGN/BL
+    * `radius`: float, optional, for spherical sources. Defaults to parent radius.
+    * `lamp_post_height`: float, optional, for lamp-posts. Overrides radius.
+Due to the slightly idiosyncratic nature of Python, a system with an AGN and BL would be expressed in the input file straightforwardly as array of sources, one PL for the boundary layer and one regular AGN, but require converting into an AGN & BL under the hood.
