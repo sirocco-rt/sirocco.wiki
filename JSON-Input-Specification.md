@@ -56,6 +56,12 @@ Some properties, like distances, should support a range of input formats. The to
     * `{"msol":value}`: Value in solar masses
     * `{"g":value}`/`{"grams":value}`: Value in grams
     * `{"kg":value}`/`{"kilograms":value}`: Value in kilograms
+* **Velocity**:
+    * `value`: Assumed to be in cm/s
+    * `{"cm/s":value}`: Value in cm/s
+    * `{"m/s":value}`: Value in m/s
+    * `{"escape_velocity":value}`: Value in escape velocities. Context sensitive.
+    * `{"sound_velocity":value}`: Value in speed of sound. Context sensitive.
 
 # SPECTRUM
 * `spectral_range`: float(2). 
@@ -110,6 +116,7 @@ Are any of these modes deprecated?
 * `save_extract_photons`: bool, default *false*
 * `print_windrad_summary`: bool, default *false*
 * `print_dvds_info`: bool, default *false*
+* `write_atomic_data`: bool, default *false*
 
 # COMPACT OBJECT
 * `class`: char
@@ -121,7 +128,8 @@ Are any of these modes deprecated?
 * `period`: float, required for binary
 * `radius`: float
 * `temperature`: float, required for Star/Binary
-* `source`: object or array of objects. 
+* `accretion_disk`: object, see below
+* `source`: object or array of objects. If object would just be `type`, may instead use char type (e.g. `source`:"BB")
     * `type`: 
         * 0 = "BB"/"Black body"
         * 1 = "Models"
@@ -129,8 +137,10 @@ Are any of these modes deprecated?
         * 3 = "PL"/"Power law"
         * 4 = "CL"/"CL Tab"/"Cloudy"/"Cloudy Table"
         * 5 = "Brehm"/"Brehmstrahlung"
+
+Are any of these deprecated? I can't find a SPECTYPE constant for models in python.h.
     * `type_spectral`: as type
-    * `temperature`: float, required for BB/Brehm
+    * `temperature`: float, required for BB/Brehm, defaults to CO temperature
     * `index`: float, required for PL/Brehm
     * `cutoff`: float, optional for PL
     * `energy_range`: [float, float] in eV, required for Cloudy
@@ -139,3 +149,61 @@ Are any of these modes deprecated?
     * `lamp_post_height`: float, optional, for lamp-posts. Overrides radius.
 
 Due to the slightly idiosyncratic nature of Python, a system with an AGN and BL would be expressed in the input file straightforwardly as array of sources, one PL for the boundary layer and one regular AGN, but require converting into an AGN & BL under the hood.
+* `disk`: object (see below)
+* `wind`: object (see below)
+
+# ACCRETION DISK
+* `extended`: bool *false* or object, default *false*
+    * `index`: float
+    * `inner_fractional_height`: float
+* `atmosphere`: bool, default *false*
+* `maximum_radius`: float
+* `accretion_rate`: float
+* `reflection`: char
+    * 0 = "Abs"/"Absorption"
+    * 1 = "Pure"
+    * 2 = "Therm"/"Thermal"/"Thermalised"
+    * 3 = "Analytic"
+* `temperature`: char, "Standard" or filename of profile, default "Standard"
+* `source`: char, condensed as CO source
+    * `type`: char
+        * "BB"/"Black body"
+        * Model filename
+    * `type_spectral`: as type
+* `wind`: object (see below)
+
+# WIND
+* `type`: char
+    * 0 = "SV"
+    * 1 = "Sphere"/"Stellar"
+    * 3 = "Hydro"/"Proga"
+    * 4 = "Corona"/"Disk Corona"
+    * 5 = "Knigge"
+    * 6 = "Homologous"
+    * 7 = "YSO"/"Young Stellar Object"
+Are any of these deprecated? The structure of the YSO input is a little odd, as it seems like it would read in two sets of launch radii. Easily fixed by having YSOs have two wind objects within them with the "Knigge" and "SV" types and just calling inputs on those, but that makes the duplication far more obvious.
+
+* `input_file`: file, required for Hydro
+* `fill_factor`: float
+* `outflow_rate`: float, required for Sphere, SV, Elvis, Knigge, Shell
+* `outflow_rate_exponent`: float, required for SV, Elvis, Knigge
+* `density_base`: float, required for Corona
+* `density_exponent`: float, required for Homologous
+* `geometry`: object
+    * `maximum_angle`: float, required for Hydro
+    * `radius`: [float, float] required for Corona, Sphere, Homologous, Shell
+    * `launch_radius`: [float, float], required for SV, Elvis, Knigge
+    * `launch_angles`: [float, float], required for SV, Elvis
+    * `scale_height`: float, required for Corona
+    * `maximum_height`: float, required for Corona
+    * `maximum_extent`: float, required for SV, Elvis, Knigge
+    * `height_offset`: float, required for Elvis
+    * `focus`: float, required for Knigge
+* `velocity`: object
+    * `base`: float, required for Sphere, Knigge, Homologous, Shell
+    * `maximum`: float, required for Shell
+    * `acceleration_length`: float, required for SV, Elvis, Knigge
+    * `infinity`: float, required for Sphere, SV, Elvis, Knigge
+    * `exponent`: float, required for Sphere, SV, Elvis, Knigge, Shell
+    * `fractional_velocity`: float, required for Corona
+* `source`: bool, default *true*
