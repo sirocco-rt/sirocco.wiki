@@ -181,8 +181,8 @@ Due to the slightly idiosyncratic nature of Python, a system with an AGN and BL 
     * 5 = "Knigge"
     * 6 = "Homologous"
     * 7 = "YSO"/"Young Stellar Object"
-Are any of these deprecated? The structure of the YSO input is a little odd, as it seems like it would read in two sets of launch radii. Easily fixed by having YSOs have two wind objects within them with the "Knigge" and "SV" types and just calling inputs on those, but that makes the duplication far more obvious.
 
+Are any of these deprecated? The structure of the YSO input is a little odd, as it seems like it would read in two sets of launch radii. Easily fixed by having YSOs have two wind objects within them with the "Knigge" and "SV" types and just calling inputs on those, but that makes the duplication far more obvious.
 * `input_file`: file, required for Hydro
 * `fill_factor`: float
 * `outflow_rate`: float, required for Sphere, SV, Elvis, Knigge, Shell
