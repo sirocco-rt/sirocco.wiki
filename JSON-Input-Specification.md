@@ -43,7 +43,7 @@ Some properties, like distances, should support a range of input formats. The to
 * **Distances**:
     * `value`: Assumed to be in cm
     * `{"cm":value}`: Value in cm
-    * `{"ly":value}`/{"light years":value}`: Value in ly
+    * `{"ly":value}`/`{"light years":value}`: Value in ly
     * `{"radii":value}`: Value in multiples of the radius of whatever the current object is (if it has one).
     * `{"co_radii":value}`: Value in multiples of the radius of the compact object of the model
     * `{"disk_radii":value}`: Value in multiples of the inner radius of the disk. Object must be a child of the disk.
@@ -189,6 +189,13 @@ Are any of these deprecated? The structure of the YSO input is a little odd, as 
 * `outflow_rate_exponent`: float, required for SV, Elvis, Knigge
 * `density_base`: float, required for Corona
 * `density_exponent`: float, required for Homologous
+* `grid`:
+    * `coordinates:` char
+        * 0 = "1D"/"Sphere"/"Spherical"
+        * 1 = "Cyl"/"Cylindrical"
+        * 2 = "Polar"/"Spherical Polar"
+        * 3 = "Cyl Var"/"Cylindrical Varied"
+    * `dimensions:` [float, float] (or just float for 1D)
 * `geometry`: object
     * `maximum_angle`: float, required for Hydro
     * `radius`: [float, float] required for Corona, Sphere, Homologous, Shell
