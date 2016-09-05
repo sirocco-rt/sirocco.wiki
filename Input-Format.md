@@ -202,7 +202,23 @@ The outcome of this is to make the definition of multiple winds muddy, and to ma
 
 This setup makes it easy to see where a wind begins and ends, and makes copy-pasting winds between models easy. Determining how many domains are needed can be done in a preprocessing stage, and then each wind object can simply be parsed and processed independently. It also makes it easy to expand winds; should we want them to have different ionisation modes (e.g. to neglect macro-atoms in those areas where matom processes are unimportant, or change the wind composition in different regions).
 
+# JSON Proposals
+The design spec for the JSON input files is documented on the [[JSON-Input-Specification]] page.
 
+## Multiple Units
+JSON files are structured as a series of objects with keys and values. When you query a file for a given key, it returns the property for that key. This can be a simple value (string, int, float or bool) *or* it can be another object. This gives the input format a great deal of flexibility; if you expect a key to correspond to a distance, you would expect it to be a float.
 
+Our current code can only support reading in a float for a given key. With JSON, we can read a key and validate the returned value; if it's a float, we can assume it uses cgs units. If it's *not* a float, it can be an object, and within this object, we can have another key:value pair. This can detail the units of the value, and we can convert it into cgs.
 
+In the proposed new scheme, inputs like `"radius":1e19` and `"radius": {"cm":1e19}` would both be valid and both set the same value. The system would also support inputs like `"radius":{"ly":0.3}` or `"radius":{"CO_radii":10}` (for compact object radii)- making it more flexible, but also more explicit about what each variable actually is. 
 
+This would be implemented code-wise by simply having a function like `read_distance(object,key,&value,default,minimum)`. The key would be found in the file and converted into cgs from any of the possible formats specified in the values section of the JSON spec. If the value is below the minimum, it would be rejected and the user would be required to enter it. If the value is not found, the user would be required to enter it and the default would be shown (like the current implementation of rdpar); alternatively, the program would simply silently assume the default (for `read_distance_optional()`, say). We could add the ability to display a custom description string when requesting input from the user too.
+
+(This is where one of the unfortunate limitations of c vs c++/Fortran/modern languages comes in; it would be nice to be able to overload a function like read_distance with optional/non-optional/minimum/no-minimum versions that were automatically selected based on the input).
+
+It would be possible to keep the actual developer experience of handling input more-or-less the same. The user experience in interactive mode would be functionally very similar too.
+
+## Advantages of JSON: Ease of expanding existing models
+Expanding an existing model in the JSON structure is simple, as the only position-sensitivity is hierarchical. If a new key needs adding to an old file, it can simply be dropped into the appropriate location in the hierarchy. As long as each key-value pair is correctly separated by commas, the file will remain valid. 
+
+Keys can still be added via the command line as with the existing rdpar method.
