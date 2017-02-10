@@ -22,12 +22,13 @@ The full list of parameters and options follows. It is shown hierarchically- eve
             * `0` **Off**
             * `1` **VTK:** Outputs to a `.vtk` 3d visualisation file, openable with software like **VisIt** or **Paraview**. This shows the average flux and typical paths to the observers for each cell within the model. 
                 * `reverb.angle_bins int`: The cylindrically-symmetric wind is transformed into a 3d model with this angular resolution. 100 is a reasonable value.
-            * `2` **Dump cells:** Outputs a breakdown of the wind path distributions within a list of cells.
+            * `2` **Dump cells:** Outputs a breakdown of the wind path distributions within a list of cells to `.csv` files. These files have a header with the cell midpoint, and contain the contributions to each path bin from disk, wind and central source photons.
                 * `reverb.dump_cells int`: Number of cells to dump.
                 * `reverb.dump_cell float:float`: X and Z position of each cell to dump, i.e. `1e15:7.1e14`
+            * `3` **Both:** Output both to `.vtk` and to `.csv`. Requires all the parameters from options `1` and `2`.
     * `3` **Matom**
         * `reverb.path_bins int`: As above.
-        * `reverb.visualisation int`: As above.
+        * `reverb.visualisation int`: As above. If the **dump cells** mode is chosen, each tracked level distribution in the cell will also be output, again broken down by origin.
         * `reverb.matom_lines int`: Number of macro-atom lines to track.
         * `reverb.matom_line int:int:int:int`: Element:Ion:Upper level:Lower level of the transitions to track.  
 * `reverb.disk_type int`: Controls how the starting paths for photons generated in the disk are chosen.
@@ -69,7 +70,7 @@ The code will output a `.delay_dump` file containing only photons that last scat
 ## Matom Run
 A much more detailed reverb run. The paths of photons being absorbed in the wind are taken, put into 1000 bins per cell, and used to generate the starting paths of wind photons. The paths of photons activating the hydrogen N=4 and N=3 levels are also taken, and used to generate the starting paths of Ha and Hb photons. Disk photons are generated with a correlated starting path, but do *not* contribute to the path distributions.
 
-The code will output a `.delay_dump` file containing only photons that last scattered off or were emitted in the Ha, Hb and C IV lines (*NB: Line indexes vary with your choice of atomic data! This is purely an example*). It will also produce files with the path distributions compiled for two cells at the specified locations, for continuum photons and for both lines. For each, it will also break the path distributions down into contributions from disk, wind and continuum photons- so it is possible to tell if, for example, Ha is dominated by photons emitted nearby in the wind. In this particular case, due to `disk_type 3` the disk entries will always be 0.
+The code will output a `.delay_dump` file containing only photons that last scattered off or were emitted in the Hα, Hβ and C IV lines (*NB: Line indexes vary with your choice of atomic data! This is purely an example*). It will also produce files with the path distributions compiled for two cells at the specified locations, for continuum photons and for both lines. For each, it will also break the path distributions down into contributions from disk, wind and continuum photons- so it is possible to tell if, for example, Hα is dominated by photons emitted nearby in the wind. In this particular case, due to `disk_type 3` the disk entries will always be 0.
 
     reverb.type 3
     reverb.matom_lines 2
