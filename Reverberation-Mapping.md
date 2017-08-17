@@ -35,7 +35,6 @@ The full list of parameters and options follows. It is shown hierarchically- eve
     * `0` **Correlated:** Disk photons are generated with paths equal to their distance from the origin. This assumes that disk emission is correlated with the central source. Use this unless there is a very good reason not to.
     * `1` **Uncorrelated:** Disk photons are generated with paths of 0. This assumes disk emission is entirely uncorrelated with the central source. 
     * `2` **Ignored:** Disk photons are generated as option 0, correlated, but are ignored when generating wind path distributions.
-        * *Exists for diagnostic/exploratory purposes*
         * *WIND OR MATOM MODE ONLY*
 * `reverb.filter_lines int`: Whether or not to shrink the size of the output `.delay_dump` file by excluding some photons.
     * ` 0` **Off**
@@ -84,3 +83,6 @@ The code will output a `.delay_dump` file containing only photons that last scat
     reverb.path_bins 1000
     reverb.filter_lines 1
     reverb.filter_line 381
+
+## Worked Examples
+To see a worked example, all the way from .pf file to output, please check [this page.](https://github.com/agnwinds/python/wiki/Reverberation-Mapping---Worked-Example)
