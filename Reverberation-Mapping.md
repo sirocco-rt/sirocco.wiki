@@ -44,7 +44,7 @@ The full list of parameters and options follows. It is shown hierarchically- eve
         * *TO DO: Switch to use either frequency or Element:Ion:Upper:Lower notation.*
 
 # POSTPROCESSING
-The output  `.delay_dump` data file is ASCII column data, with titles included in the file. A FORTRAN-90 command line utility, **bindata**, has been produced to make easy use of it- and can be found on git [here](https://github.com/smangham/bindata/wiki). Help on the command line options can be found by running **bindata** without any arguments.
+The output  `.delay_dump` data file is ASCII column data, with titles included in the file. A Python (no relation) library, **tfpy**, has been produced to make easy use of it- and can be found on git [here](https://github.com/smangham/bindata/wiki).
 
 # EXAMPLES
 ## Photon Run
