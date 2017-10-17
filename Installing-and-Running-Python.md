@@ -21,6 +21,8 @@ Once you have the files, you need to cd to the new directory and set your enviro
     $ make install
     $ make clean
 
+One can run a more rigorous clean of GSL with ```make distclean```, or remove the compiled GSL libraries altogether with ```make rm_lib```.
+
 note that export syntax is for bash- for csh use
 
     $ setenv PYTHON /path/to/python/
