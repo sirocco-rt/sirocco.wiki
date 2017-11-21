@@ -18,10 +18,10 @@ To use Python, contact long@stsci.edu
 
 [Python Versions (post-74a)](/agnwinds/python/wiki/Python-Versions-post-74a "Versions post 74a")
 
-[Coding Standards] (/agnwinds/python/wiki/Coding-Standards "Coding Standards")
+[Coding Standards](/agnwinds/python/wiki/Coding-Standards "Coding Standards")
 
-[Atomic Data] (/agnwinds/python/wiki/Atomic-Data "Atomic Data")
+[Atomic Data](/agnwinds/python/wiki/Atomic-Data "Atomic Data")
 
-[Python Outputs] (/agnwinds/python/wiki/Python-Outputs,-Logs-and-Errors "Python Outputs")
+[Python Outputs](/agnwinds/python/wiki/Python-Outputs,-Logs-and-Errors "Python Outputs")
 
 [Input Format](/agnwinds/python/wiki/Input-Format "Input Format")
