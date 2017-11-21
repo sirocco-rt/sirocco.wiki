@@ -23,7 +23,9 @@ partially in wind flag is provided (1), the code defaults to treating this
 cell as not in the wind. This could in principle be adapted, but means that for the moment
 this mode is most useful when using models with sufficiently high resolution or covering factors 
 that partially in wind cells
-are unimportant
+are unimportant.
+
+The other input files have slightly different formats.  The best way to see the format is use the process described at the end of the page.
 
 ### Creating your own model 
 
@@ -46,4 +48,4 @@ that the partial filled cells are relatively unimportant.
 
 If one is trying to use the import capability of Python for the first time, it will be useful to familiarize oneself with the process, and the file format for a particular coordinate system, by running first running Python on a model that is something similar to model to be imported, but which takes advantage of one of the kinematic models available with the code.
 
-For example, suppose you have a hydrodynamical simulation of an AGN wind which is in polar coordinates and you want to use Python to calculate the spectrum.  Then you might create a model of an AGN with a similar coordinate system using, say, a Knigge Wood & Drew wind (and similar atomic data).  Once you have created the model, you can create an import file file by running the routine "windsave2table  root", where root is the root name of the parameter file of the model.  In the py_progs directory, you will find 3 scripts, import_1d.py, import_cyl.py and import_rtheta.py, which will convert one of the output files root.0.master.txt to an import file, root.import.txt, that can be used with the import mode of Python.
+For example, suppose you have a hydrodynamical simulation of an AGN wind which is in polar coordinates and you want to use Python to calculate the spectrum.  Then you might create a model of an AGN with a similar coordinate system using, say, a Knigge Wood & Drew wind (and similar atomic data).  Once you have run the model, you can create an import file file by first running the routine "windsave2table  root", where root is the root name of the parameter file of the model. (This produces a large number of ascii tables. In the py_progs directory, you will find 3 scripts, import_1d.py, import_cyl.py and import_rtheta.py, which will convert one of the output files root.0.master.txt to an import file, root.import.txt, that can be used with the import mode of Python.
