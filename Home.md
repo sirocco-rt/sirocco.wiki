@@ -13,11 +13,7 @@ To use Python, contact long@stsci.edu
 
 **Other Pages:** (some of these may not be up to date)
 
-[Using Imported Models](/agnwinds/python/wiki/Importing-Models-(wind_type-10-) "Using Imported Models"
-
-[Python Versions (pre-74a)](/agnwinds/python/wiki/Python-Versions-pre-74a "Versions")
-
-[Python Versions (post-74a)](/agnwinds/python/wiki/Python-Versions-post-74a "Versions post 74a")
+[Using Imported Models](/agnwinds/python/wiki/Importing-Models-(wind_type-10-) "Using Imported Models")
 
 [Coding Standards](/agnwinds/python/wiki/Coding-Standards "Coding Standards")
 
@@ -26,3 +22,9 @@ To use Python, contact long@stsci.edu
 [Python Outputs](/agnwinds/python/wiki/Python-Outputs,-Logs-and-Errors "Python Outputs")
 
 [Input Format](/agnwinds/python/wiki/Input-Format "Input Format")
+
+**Archived Versions**
+
+[Python Versions (pre-74a)](/agnwinds/python/wiki/Python-Versions-pre-74a "Versions")
+
+[Python Versions (post-74a)](/agnwinds/python/wiki/Python-Versions-post-74a "Versions post 74a")
