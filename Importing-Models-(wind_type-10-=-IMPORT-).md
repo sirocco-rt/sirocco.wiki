@@ -1,0 +1,43 @@
+Python can read 1D or 2.5D grids of density and velocity, instead of setting up the model from an analytic prescription. Caution should be exercised with this mode, as it is still in a development phase, and the mode requires the user to ensure that things like mass and angular momentum conservation are enforced.
+
+This mode is activated via wind type option 10, which triggers an extra question, e.g. 
+
+```
+Wind_type()        	                      10
+Coord.system(0=spherical,1=cylindrical,2=spherical_polar,3=cyl_var)   1
+File.with.model2read  cv_standard.import.txt
+```
+An example in cylindrical geometry, ```cv_import.pf```, is given with a supplementary grid file in ```examples/beta/```. 
+The format expected in the grid input file for such 
+a cylindrical model is as follows, although the column headers lines are actually not read.
+```
+i  j  inwind    x      z     v_x   v_y   v_z     rho   t_r
+-- -- ------  -----  -----  ----- ----- -----   ----- ----- 
+0  0    -2    1.4e9  3.5e9   0.0   0.0   6e5     0.0   0.0
+0  1    -1    1.4e9  8.1e9   0.0   0.0   2e6     0.0   0.0
+```
+where all physical units are CGS. i and j refer to the rows and 
+columns of the wind cells respectively, while inwind tells the code whether
+the cell is in the wind (0), or out of the wind (-1). If a 
+partially in wind flag is provided (1), the code defaults to treating this 
+cell as not in the wind. This could in principle be adapted, but means that for the moment
+this mode is most useful when using models with sufficiently high resolution or covering factors 
+that partially in wind cells
+are unimportant
+
+### Creating your own model 
+
+In order to create your own model, there are a few important things to consider:
+
+* all units should be CGS (except for indices and flags, which are integers)
+* x and z for cylindrical (or r and theta for spherical polar) coordinates are supplied at the edges, rather than centres, of cells. Thus, a given cell is described by the location of it's bottom left hand corner in (x,z) space.
+* Ghost cells **must** be included. This means that additional rows and columns of cells must be included at the edges of the grid, and they must be excluded from the wind so that their velocities and densities are set to zero, but have a velocity that python can interpolate with.
+* i and j correspond to rows and columns respectively, so that the first row of cells at the disk plane has i = 0.
+* The t_r column is currently not used, although it could be in future
+
+Although cv_import.pf is designed to closely match the 
+cv_standard.pf model, it does not match the model perfectly as 
+the imported model does not deal with 'partially in wind' cells. As such,
+we generally recommend imported models are used for either wind models
+that entirely fill the grid or that have sufficiently high resolution
+that the partial filled cells are relatively unimportant.
