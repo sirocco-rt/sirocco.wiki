@@ -11,8 +11,9 @@ To use Python, contact long@stsci.edu
 [Reading and processing outputs: Python with python](/agnwinds/python/wiki/reading-and-processing-outputs "Python with python")
 
 
-
 **Other Pages:** (some of these may not be up to date)
+
+[Using Imported Models](/agnwinds/python/wiki/Importing-Models-(wind_type-10-) "Using Imported Models"
 
 [Python Versions (pre-74a)](/agnwinds/python/wiki/Python-Versions-pre-74a "Versions")
 
