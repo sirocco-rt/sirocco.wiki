@@ -41,3 +41,9 @@ the imported model does not deal with 'partially in wind' cells. As such,
 we generally recommend imported models are used for either wind models
 that entirely fill the grid or that have sufficiently high resolution
 that the partial filled cells are relatively unimportant.
+
+### Generating example inputs and testing imports
+
+If one is trying to use the import capability of Python for the first time, it will be useful to familiarize oneself with the process, and the file format for a particular coordinate system, by running first running Python on a model that is something similar to model to be imported, but which takes advantage of one of the kinematic models available with the code.
+
+For example, suppose you have a hydrodynamical simulation of an AGN wind which is in polar coordinates and you want to use Python to calculate the spectrum.  Then you might create a model of an AGN with a similar coordinate system using, say, a Knigge Wood & Drew wind (and similar atomic data).  Once you have created the model, you can create an import file file by running the routine "windsave2table  root", where root is the root name of the parameter file of the model.  In the py_progs directory, you will find 3 scripts, import_1d.py, import_cyl.py and import_rtheta.py, which will convert one of the output files root.0.master.txt to an import file, root.import.txt, that can be used with the import mode of Python.
