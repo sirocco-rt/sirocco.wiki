@@ -8,7 +8,7 @@ To use Python, contact long@stsci.edu
 
 [Development Philosophy and Using Git](/agnwinds/python/wiki/Development-Philosophy-and-Using-Git "Development and Git")
 
-[Reading and processing outputs: Python with python](/agnwinds/python/wiki/Useful-python-commands-for-reading-and-processing-outputs "Python with python")
+[Reading and processing outputs: Python with python](/agnwinds/python/wiki/reading-and-processing-outputs "Python with python")
 
 
 
