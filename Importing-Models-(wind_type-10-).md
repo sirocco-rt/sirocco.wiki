@@ -13,8 +13,8 @@ a cylindrical model is as follows, although the column headers lines are actuall
 ```
 i  j  inwind    x      z     v_x   v_y   v_z     rho   t_r
 -- -- ------  -----  -----  ----- ----- -----   ----- ----- 
-0  0    -2    1.4e9  3.5e9   0.0   0.0   6e5     0.0   0.0
-0  1    -1    1.4e9  8.1e9   0.0   0.0   2e6     0.0   0.0
+0  0    -1    1.4e9  3.5e9   0.0   0.0   6e5     0.0   0.0
+0  1     0    1.4e9  3.5e10  1e5   0.0   2e6     1e9   0.0
 ```
 where all physical units are CGS. i and j refer to the rows and 
 columns of the wind cells respectively, while inwind tells the code whether
