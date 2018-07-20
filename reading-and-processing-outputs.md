@@ -44,7 +44,7 @@ To read a wind file, you first need to have compiled py_wind. You can then run t
 
 you can then read the data from filename.complete into an astropy Table
 
-    data = rd.read_pywind(filename)
+    data = rd.read_pywind_summary(filename)
 
 and reshape into a masked array for a given colname, e.g. ne or lum_lines
 
@@ -56,7 +56,7 @@ contour plots can then be created with
 
 Alternatively, running the following will make a standard set of contourf plots for the user
 
-    plot.make_wind_plot(data, filename, var = ["ne", "te", "tr", "IP", "nphot", "v", "w", "ionc4"], shape=(4,2) )
+    plot.make_wind_plot(data, filename, var = ["ne", "te", "tr", "IP", "nphot", "v", "w", "ionC4"], shape=(4,2) )
 
 and if data is set to Nonetype then the program will actually run py_wind and read in filename.complete for you.
 
