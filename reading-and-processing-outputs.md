@@ -60,6 +60,20 @@ Alternatively, running the following will make a standard set of contourf plots 
 
 and if data is set to Nonetype then the program will actually run py_wind and read in filename.complete for you.
 
+### Adding extra variables
+
+Sometimes, certain variables aren't stored in the .complete file. In this case, you need to run py_wind to printout the relevant variable to file and then add a column to the data you have read in. For example, if you want to add ionC6 to the "data" astropy.table you have defined above:
+
+    util.run_py_wind(filename, cmds=["1","i","0","6","6","q"])
+    x,z,ion_data = rd.read_pywind(filename + ".ionC6.dat")
+    ion_data_column = astropy.table.Column(ion_data.flatten(), "ionC6")
+    data.add_column(ion_data_column)
+
+This is a fairly convoluted and hacky way to add the data into the astropy.table object, which should be improved.
+You can also just make an individual plot of the ion_data without having to add it on to the data structure: 
+    
+    p.pcolormesh(x,z,ion_data)
+
 ### Read a parameter file
 
     pf = rd.read_pf("sv")
