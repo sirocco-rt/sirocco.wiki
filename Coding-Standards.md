@@ -27,4 +27,4 @@ Instead, there are tools/subroutines in diag.c that are intended to make it easy
 
 Keyword  data ....
 
-so that one can have multiple diagnositics in a single file, and easily grep one of interest out of the file.  When python is run with the -d option, a file, python.ext.txt is open, associated with a global ptr "eptr" to which one can write with fprintf(eptr,...)  
+so that one can have multiple diagnostics in a single file, and easily grep one of interest out of the file.  When python is run with the -d option, a file, python.ext.txt is open, associated with a global ptr "eptr" to which one can write with fprintf(eptr,...)  
