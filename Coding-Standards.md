@@ -14,8 +14,17 @@ Knox used a the **beautifier** on linux to put the code into a common appearance
 
 ## Standard and  and diagnostic logging
 
-Python writes a lot of information to the screen and to log file as part of its normal operation.  Generally, speaking one wants to limit the amount of information writtten to the screen to that that is of general interest, e.g. how the program is progressing.  More detailed information can be written to the diag files in the diag diretories.  The choice between whether something is written to the screen normally is controlled by calling the Log or Log_silent routines or the Error or Error_silent routines.  
+Python writes a lot of information to the screen and to log file as part of its normal operation.  
+
+The general philosopy is to write only the most important information to the screen (for the first thread only), to write the remaining information likely to be of general interest to the diag files (for all threads), and to write diagnostic information to describe specific data for solving bugs to a specific diagnostic file.  
+
+Facilities for logging are can be found in xlog.c, and consist of Log, Log_silent, Eroror, and Error_silent commands.
+ 
 
 Often when one is trying to diagnoses a problem, one needs to write special messages out in specific formats.  In general, one SHOULD NOT write these to the log file or to the screen using printf statments, or if one insists on doing this, one should remove these extra diagnostics prior to committing changes back to branches others are using, e.g dev.
 
-Instead, there are tools in diag.c that are intended to make it easy to write out diagnostics to a specific file, e.g python.ext.txt, when python is invoked with the -d.  When this switch is used, one can use fprinf(eptr, whatever) to write to this file.  There are various routines in diag.c which are set up to write specific sets of information, which can in many cases be adapted to a diagnostic output of interest.  If one is absent one can write a new one.  
+Instead, there are tools/subroutines in diag.c that are intended to make it easy to write out diagnostics to a specific file, e.g python.ext.txt, when python is invoked with the -d.  When this switch is used, one can use fprinf(eptr, whatever) to write to this file.  There are various routines in diag.c which are set up to write specific sets of information, which can in many cases be adapted to a diagnostic output of interest.  If one is absent one can write a new one. Essentially all of these assume the output can be written in the form 
+
+Keyword  data ....
+
+so that one can have multiple diagnositics in a single file, and easily grep one of interest out of the file.  When python is run with the -d option, a file, python.ext.txt is open, associated with a global ptr "eptr" to which one can write with fprintf(eptr,...)  
