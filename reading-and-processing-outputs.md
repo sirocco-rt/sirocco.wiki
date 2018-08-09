@@ -83,6 +83,13 @@ View the disk mdot rate
     print pf['disk.mdot(msol/yr)']
 
 
+## Additionally there are two routines that can be run from the command line to produce standard plots of the spectra.  These routines require astropy and scipy to have been installed
+
+* plot_spec.py rootname   produces a plot of the detailed spectra 
+* plot_tot.py rootname produces a plot of the total spectrum for the last ionization cycle
+
+In both cases, one can additional help by invoking the routine with a -h switch
+
 
 
 
