@@ -92,6 +92,8 @@ These routines require astropy and scipy to have been installed
 
 In both cases, one can additional help by invoking the routine with a -h switch. By default, the spectra are smoothed.  The amount of smoothing can be contrlled by command line switches.
 
+The results are .png files.
+
 
 
 
