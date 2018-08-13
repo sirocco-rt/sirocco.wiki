@@ -2,7 +2,7 @@ With more us of us working on Python, we need to talk about some coding standard
 
 ## Code Documentation
 
-Generally, each source fil in Python should begin with a Doxygen header which indicates the general purpose of the file. Each function should also have it's own Doxygen documentation, located above the function definition.
+Generally, each source file in Python should begin with a Doxygen header which indicates the general purpose of the file. Each function should also have it's own Doxygen documentation, located above the function definition.
 
 KSL and NSH have tended to comment old code out, with the words old, i.e. `// OLD`, to leave remnant code around.
 
@@ -73,11 +73,11 @@ Functions for logging are found in `xlog.c`, and consist of:
 
 * Log_silent - sends a message to the logfile,
 
-* Error - send a message prefaced with "Error:" to the logfile and screen, and
+* Error - sends a message prefaced with "Error:" to the logfile and screen, and
 
-* Error_silent - send a message prefaced with "Error:" to the logfile.
+* Error_silent - sends a message prefaced with "Error:" to the logfile.
 
-Often when one is trying to diagnoses a problem, one needs to write special messages out in specific formats.  In general, one **SHOULD NOT** write these to the logfile or to the screen using `printf()` statement. If one insists on doing this, one should try to remove **ALL** of the extra diagnostics statements prior to committing changes back to GitHub to avoid extra clutter in the code.
+Often when one is trying to diagnose a problem, one needs to write special messages out in specific formats.  In general, one **SHOULD NOT** write these to the logfile or to the screen using `printf()` statement. If one insists on doing this, one should try to remove **ALL** of the extra diagnostics statements prior to committing changes back to GitHub to avoid extra clutter in the code.
 
 Instead, there are tools/subroutines in diag.c which are intended to write out diagnostics to a specific file when python is invoked with the -d switch.  When this switch is used, the file "python.ext.txt" is associated with a global pointer `eptr`. Thus to write to this file, one can use `fprintf(eptr, "str %i", int)`.  There are also various routines in `diag.c` which can be used to write specific sets of information, which can in many cases be adapted to a diagnostic output of interest. If something is absent, one can write a new function. These functions assume the output can be written in the form,
 
