@@ -1,4 +1,4 @@
-What machines will python run on? We have run python on Sun Unix, on various version of Redhat linux, and on MAC OSX (Tiger --> Mountain Lion). It is compiled using mpicc, with an option to compile with gcc. It uses the Gnu Scientific Libraries (gsl)
+What machines will python run on? We have run python various versions of linux and on Mac . It is compiled using mpicc, with an option to compile with gcc. It uses the Gnu Scientific Libraries (gsl)
 
 
 ## Installation
@@ -7,7 +7,7 @@ Python and the various routines associated are set up in a self-contained direct
 
 If you want to obtain a stable (!) release, go to the [Releases](https://github.com/agnwinds/python/releases) page.
 
-If you want to download the latest dev version, you can zip up the git repository by clicking on the zip icon to the right of the GitHub page. Aternativel$
+If you want to download the latest dev version, you can zip up the git repository by clicking on the zip icon to the right of the GitHub page. Aternatively$
 
     $ git clone https://github.com/agnwinds/python.git
 
