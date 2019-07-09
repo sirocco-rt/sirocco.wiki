@@ -3,7 +3,7 @@ What machines will python run on? We have run python various versions of linux a
 
 ## Installation
 
-Python and the various routines associated are set up in a self-contained directory structure. The basic directory structure and the data files that one n$
+Python and the various routines associated are set up in a self-contained directory structure. The basic directory structure and the data files that one needs to run Python need to be retrieved and compiled.
 
 If you want to obtain a stable (!) release, go to the [Releases](https://github.com/agnwinds/python/releases) page.
 
