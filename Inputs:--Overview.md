@@ -3,7 +3,6 @@
 Python uses a keyword based parameter file the specify a model.   A portion of a parameter file (which must have the extension .pf) is as follows:
 
 ```
-### Parameters descibing the various winds or coronae in the system
 Wind.radiation(yes,no)                          yes
 Wind.number_of_components                  1
 Wind.type(SV,star,hydro,corona,kwd,homologous,yso,shell,imported)                   sv
@@ -26,10 +25,23 @@ One does not need to create a parameter file before running Python.  Instead, as
 
 ```
 py my_new_model
+
+or 
+
+py -n my_new_model
 ```
 
-Python then queries the user for answers to a series of question, creating in the process a pf file that can be edited and used in future runs.
+Python then queries the user for answers to a series of question, creating in the process a pf file, my_new_model.pf,  that can be edited and used in future runs.
 
-Note that lines beginning with # are treated as comments.
+An example of a line presented to the user in interactive mode is:
+
+```
+Disk.mdot(msol/yr) (1e-08) :
+```
+There the number in the second set of parenthesis is a suggested value of the parameter.  The user types in a new value and a carriage return, or, if the the suggested value seems approapriate, responds with a carriage return, in which case the suggested value will be used.
+
+The -n switch above indicates that Python should accumulate all of the necessary inputs, write out the paameter file, and exit, which is useful if one is not completely sure what one wants.
+
+
 
 
