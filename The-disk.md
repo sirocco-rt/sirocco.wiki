@@ -10,7 +10,7 @@ Disk.temperature.profile(standard,readin)             standard
 Disk.mdot(msol/yr)                         5
 Disk.radmax(cm)                            1e17
 ```
-j
+
 A disk can be either flat or vertically extended.  A verticall extended disk has a height which follows a power law function of radius, and if this option is selected, additional parameters will need to be provided to describe the power law index and the height of the disk at its outer radius
 
 The temperature profile can either be than of a standard Shakura-Sunyaev disk, or one can provide a temperature profile from a file.  (Disk.mdot will be requested even in this case, since it is generally needed as part of the specification of the wind.)
