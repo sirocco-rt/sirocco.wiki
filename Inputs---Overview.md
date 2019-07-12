@@ -19,16 +19,17 @@ Each line begins with a keyword followed optionally by a comment in parentheses,
 * Value - SV
 
 The comment generally specifies a set of valid choices or the units in which information is expected.  
+
 When a series of choices is presented, one does not need to enter the complete word, just enough to provide unique match to the choice.
 
-One does not need to create a parameter file before running Python.  Instead, assuming one is not working from a template parameter file, one simply invokes Python
+One does not need to create a parameter file before running Python.  Instead, assuming one is not working from a template parameter file, one simply invokes Python.
 
 ```
 py my_new_model
 ```
 
-Python then queries the user for answers to a series of question, creating in the process a pf file that can be used in future runs.
+Python then queries the user for answers to a series of question, creating in the process a pf file that can be edited and used in future runs.
 
-
+Note that lines beginning with # are treated as comments.
 
 
