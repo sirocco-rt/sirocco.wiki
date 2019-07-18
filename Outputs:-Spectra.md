@@ -26,9 +26,9 @@ The first two columns are fairly obvious. Lambda is in Angstroms. The remainder 
 
 **.log_spec_tot** - an ascii file which contains the same information as .spec_tot, but with a logarithmically space frequency intervals. This gives better sampling of the SED in a lot of cases and is much better for plotting things such as the input spectrum.
 
-**.spec_tot_wind ** - identical to .spec_tot but just including photons that were generated in the wind or scattered by the wind
+**.spec_tot_wind** - identical to .spec_tot but just including photons that were generated in the wind or scattered by the wind
 
-**.log_spec_tot_wind ** A logarithmic version of .spec_tot_wind
+**.log_spec_tot_wind** A logarithmic version of .spec_tot_wind
 
 
 * cv.spec_tot
@@ -51,6 +51,8 @@ Freq.        Lambda    Created  Emitted   CenSrc     Disk     Wind  HitSurf Scat
 
 ```
 where the first line indicates the version of python used to generate the spectrum, the second gives a brief description of each column, and the remainder of the file is the spectrum. The most important columns are 1 and 2, which are respectively the frequency and wavelength and the columns that begin with, which give the spectrum that would be observed from the object at various inclination angles and orbital phases. (The number of columns is therefore variable depending on how many inclinations one asked for in the input files.) The other columns Emitted, Star+BL, Disk, Wind, HitSurf and Scattered have approximately the same meaning as in the .spec_tot file.
+
+The remaining files parallel those generated for the broadband spectra.
 
 
 
