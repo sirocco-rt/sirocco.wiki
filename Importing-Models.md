@@ -3,9 +3,9 @@ Python can read 1D or 2.5D grids of density and velocity, instead of setting up 
 This mode is activated via wind type option 10, which triggers an extra question, e.g. 
 
 ```
-Wind_type()        	                      10
-Coord.system(0=spherical,1=cylindrical,2=spherical_polar,3=cyl_var)   1
-File.with.model2read  cv_standard.import.txt
+Wind.type(SV,star,hydro,corona,kwd,homologous,shell,imported)             imported
+Wind.coord_system(spherical,cylindrical,polar,cyl_var)          cylindrical
+Wind.model2import                    cv.import.txt
 ```
 An example in cylindrical geometry, ```cv_import.pf```, is given with a supplementary grid file in ```examples/beta/```. 
 The format expected in the grid input file for such 
