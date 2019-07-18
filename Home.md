@@ -14,6 +14,8 @@ To use Python, contact long@stsci.edu
 
 [Evaluating a Run](/agnwinds/python/wiki/Evaluating-a-Run)
 
+Note:  ksl is thinking that we will need separate pages for explaining what is the data directory, both the spectral models like kurucz and the atomic data files.  Generically, we need to give users a list of the files we commonly use and what the files are.  I am in favor of a "newspaper style" approach that stars off with what files the files and then drills down to levels of detail e might provide in future.
+
 ## Information for experts and code developers
 
 [Development Philosophy and Using Git](/agnwinds/python/wiki/Development-Philosophy-and-Using-Git "Development and Git")
