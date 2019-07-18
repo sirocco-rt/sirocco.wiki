@@ -48,4 +48,21 @@ that the partial filled cells are relatively unimportant.
 
 If one is trying to use the import capability of Python for the first time, it will be useful to familiarize oneself with the process, and the file format for a particular coordinate system, by running first running Python on a model that is something similar to model to be imported, but which takes advantage of one of the kinematic models available with the code.
 
-For example, suppose you have a hydrodynamical simulation of an AGN wind which is in polar coordinates and you want to use Python to calculate the spectrum.  Then you might create a model of an AGN with a similar coordinate system using, say, a Knigge Wood & Drew wind (and similar atomic data).  Once you have run the model, you can create an import file file by first running the routine "windsave2table  root", where root is the root name of the parameter file of the model. (This produces a large number of ascii tables. In the py_progs directory, you will find 3 scripts, import_1d.py, import_cyl.py and import_rtheta.py, which will convert one of the output files root.0.master.txt to an import file, root.import.txt, that can be used with the import mode of Python.  At that point, you can test this import file, by modifying the first .pf file to import mode (10).  Running Python on this file, will result in your being asked the name of the import file, and give you a "baseline" to import the hydrodynamical simulation to work.  
+For example, suppose you have a hydrodynamical simulation of an AGN wind which is in polar coordinates and you want to use Python to calculate the spectrum.  Then you might create a model of an AGN with a similar coordinate system using, say, a Knigge Wood & Drew wind (and similar atomic data).  For specificity, suppose this model has the root name "test"
+
+Once you have run the model, you can create an import file file by first running the routine windsave2table, or more specifically:
+```
+windsave2table test 
+```
+This produces a large number of ascii tables, which are described elsewhere
+
+In the py_progs directory, you will find 3 scripts, import_1d.py, import_cyl.py and import_rtheta.py, which will convert one of the output files test.0.master.txt to an import file, test.import.txt, that can be used with the import mode of Python. The 3 different routines are for 1d spherical coordinates, and polar (r-theta) coordinates respectively.  Assuming the py_progs directory is in your PATH, and given that our example is for cylindrical coordinates, one would run:
+
+```
+import_cyl.py test
+```
+
+At that point, you can test this import file, by modifying the first .pf file to import mode (imported).  Running Python on this file, will result in your being asked the name of the import file, and give you a "baseline" to import the hydrodynamical simulation to work.  
+
+Note that one should not assume that spectra produced by the original run of Python and the run of the imported model will be identical.  There are several reasons for this: First, in creating the original model, Python accounts for the possibility that some cells are partially in the wind.  This is not possible in the imported models. Only cells that are completel in the wind are counted. Second, within Python, positions and velocities are assumed defined at the corners of cells, whereas densities are assumed to be cell centered.  
+
