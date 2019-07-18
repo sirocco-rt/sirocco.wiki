@@ -6,6 +6,7 @@ To use Python, contact long@stsci.edu
 
 [Installing and Running Python](/agnwinds/python/wiki/Installing-and-Running-Python "Installing Python")
 
+## Information for experts and code developpers
 
 [Development Philosophy and Using Git](/agnwinds/python/wiki/Development-Philosophy-and-Using-Git "Development and Git")
 
