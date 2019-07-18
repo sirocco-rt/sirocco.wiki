@@ -37,7 +37,9 @@ The first two columns are fairly obvious. Lambda is in Angstroms. The remainder 
 * cv.log_spec_tot_wind
 
 
-**.spec** - an ascii file that contains the final detailed spectra for the wavelengths of interest. Photons bundles are generated in cycles in python and the .spec file is actually written out at the end of each cycle as the program is running in the spectrum-generation phase of the program. So one can inspect the spectrum as it is building up. The beginning of the file is as follows:
+**.spec** - an ascii file that contains the final detailed spectra for the wavelengths of interest at a distance of **100 pc**. 
+
+Photons bundles are generated in cycles in python and the .spec file is actually written out at the end of each cycle as the program is running in the spectrum-generation phase of the program. So one can inspect the spectrum as it is building up. The beginning of the file is as follows:
 ```
 Freq.        Lambda    Created  Emitted   CenSrc     Disk     Wind  HitSurf Scattered A10P0.50 A28P0.50 A45P0.50 A62P0.50 A80P0.50
 1.620713e+15 1849.757  3.8401e-12 3.6348e-12 9.1429e-14 3.5434e-12          0 8.8693e-14 1.7753e-13 9.2741e-12 7.6342e-12 6.3434e-12 2.3932e-12  9.382e-13
