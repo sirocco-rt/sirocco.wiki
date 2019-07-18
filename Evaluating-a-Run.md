@@ -1,5 +1,15 @@
 Determining whether Python has run successfully from a a scientific point of view depends very specifically on one's goals.  Did the spectra turn out to be what one expected?  Here by evaluation we mean, did my run complete without significant errors and did the ionization structure converge to a "steady state" given the number of ionization cycles, the number of photons, and the frequency distributions of the photons we chose.  
 
+# Convergence
+
+A very basic question about a particular run is,  has it reached a "steady state" and if it is in a steady state are cells stable in the sense that fluctuations are small.  
+
+**Define what converged means here, and provide examples**
+
+Note that it is not always important that all cells be converged.  The Monte Carlo process preferentially picks out the cells which affect the emergent radiation field.  Portions of the grid which do not get many photons are typically the ones that are "not converged", but since they don't contribute much to the emergent radiation, one does not need them to be converged (except if one wants to make nice plots of the temperature as a function of position in the wind or of the density of a particular ion species).  On the other hand, if one is using Python in conjunction with a hydrodynamical code one wants all the cells to be converged.
+
+
+
 # Errors
 
 Python is designed to continue to run unless something catastrophic happens.  As it runs, it logs error messages that can be found in the .diag files.  These messages are a combinations of warnings, and/or unusual occurances, that if they start occurring often suggest a real problem.
