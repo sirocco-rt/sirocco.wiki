@@ -10,6 +10,7 @@ These error messages are all of the form:
 Error: wind2d: Cell   0 ( 0, 0) in domain 0 has 1 corners in wind, but zero volume
 ```
 
+
 that is they begin with the word Error. followed by the subroutine in the code where the error occurred followed by what is hopefully a helpful.  If one is concerned about a particular message, one can hopefully determine what is happening by looking for that message in the log files.
 
 Python keeps a count of the number of times a particular message has occurred and at the end of the program, and the very end of the diag files contain a listing of how many times a particular error has occurred.
@@ -26,3 +27,7 @@ Recurrences --  Description
         1 -- check_grid: some cells have large changes. Consider modifying zlog_scale or grid dims
 
 ```
+
+As indicated here, these are the errors for only thread 2 of a program.  In order to get a summary of all the threads, there is a script py_error.py that be run as "py_error.py rootname" from the main run directory.  Note that in many cases, the summary will be the number times an error occurred in one thread times the number of threads, but not always.
+
+One should be aware of these errors, and watch out for situations where the number of errors  of a particular type is much larger than usual.
