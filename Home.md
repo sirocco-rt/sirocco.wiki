@@ -10,6 +10,8 @@ To use Python, contact long@stsci.edu
 
 [Outputs](/agnwinds/python/wiki/Outputs)
 
+[Evaluating a Run](/agnwinds/python/wiki/Evaluating-a-Run)
+
 ## Information for experts and code developers
 
 [Development Philosophy and Using Git](/agnwinds/python/wiki/Development-Philosophy-and-Using-Git "Development and Git")
