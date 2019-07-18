@@ -2,7 +2,7 @@ Python, aside from being a programming language, is a radiative transfer code.
 
 To use Python, contact long@stsci.edu
 
-**Important Information:**
+## Information for users
 
 [Installing and Running Python](/agnwinds/python/wiki/Installing-and-Running-Python "Installing Python")
 
