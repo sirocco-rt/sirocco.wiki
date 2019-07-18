@@ -25,7 +25,7 @@ To use Python, contact long@stsci.edu
 
 [Python Outputs](/agnwinds/python/wiki/Python-Outputs,-Logs-and-Errors "Python Outputs")
 
-[Input Format](/agnwinds/python/wiki/Input-Format "Input Format")
+
 
 **Archived Versions**
 
