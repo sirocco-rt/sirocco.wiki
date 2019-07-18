@@ -6,7 +6,9 @@ To use Python, contact long@stsci.edu
 
 [Installing and Running Python](/agnwinds/python/wiki/Installing-and-Running-Python "Installing Python")
 
-## Information for experts and code developpers
+[Inputs](/agnwinds/python/wiki/Inputs)
+
+## Information for experts and code developers
 
 [Development Philosophy and Using Git](/agnwinds/python/wiki/Development-Philosophy-and-Using-Git "Development and Git")
 
@@ -15,7 +17,7 @@ To use Python, contact long@stsci.edu
 
 **Other Pages:** (some of these may not be up to date)
 
-[Using Imported Models](/agnwinds/python/wiki/Importing-Models-(wind_type-10-) "Using Imported Models")
+
 
 [Coding Standards](/agnwinds/python/wiki/Coding-Standards "Coding Standards")
 
