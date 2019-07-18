@@ -8,6 +8,8 @@ To use Python, contact long@stsci.edu
 
 [Inputs](/agnwinds/python/wiki/Inputs)
 
+[Outputs](/agnwinds/python/wiki/Outputs)
+
 ## Information for experts and code developers
 
 [Development Philosophy and Using Git](/agnwinds/python/wiki/Development-Philosophy-and-Using-Git "Development and Git")
