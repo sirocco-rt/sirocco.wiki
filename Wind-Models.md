@@ -18,7 +18,8 @@ The wind models incorporated into Python currently are:
 - The Shlosman and Vitello parameterization of a bi-conical flow
 - A fairly standard parameterization of a spherical outflow for a hot star
 - A special purpose mode used by us for importing models from Zeus and Pluto
-- The KWD parameteization of a bi-conical flow
+- A simple model for a corona above the disk
+- The KWD parameterization of a bi-conical flow
 - A homologous expansion law useful for simulating SNe
 - A model of a thin shell useful for diagnostic studies 
 - A general purpose mode for importing a wind from an ascii file
