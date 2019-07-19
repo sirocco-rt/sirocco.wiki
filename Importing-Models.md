@@ -35,6 +35,7 @@ In order to create your own model, there are a few important things to consider:
 * x and z for cylindrical (or r and theta for spherical polar) coordinates are supplied at the edges, rather than centres, of cells. Thus, a given cell is described by the location of it's bottom left hand corner in (x,z) space.
 * Ghost cells **must** be included. This means that additional rows and columns of cells must be included at the edges of the grid, and they must be excluded from the wind so that their velocities and densities are set to zero, but have a velocity that python can interpolate with.
 * i and j correspond to rows and columns respectively, so that the first row of cells at the disk plane has i = 0.
+* rho the density of the cell in cgs units
 * The t_r column is currently not used, although it could be in future
 
 Although cv_import.pf is designed to closely match the 
@@ -64,5 +65,5 @@ import_cyl.py test
 
 At that point, you can test this import file, by modifying the first .pf file to import mode (imported).  Running Python on this file, will result in your being asked the name of the import file, and give you a "baseline" to import the hydrodynamical simulation to work.  
 
-Note that one should not assume that spectra produced by the original run of Python and the run of the imported model will be identical.  There are several reasons for this: First, in creating the original model, Python accounts for the possibility that some cells are partially in the wind.  This is not possible in the imported models. Only cells that are completel in the wind are counted. Second, within Python, positions and velocities are assumed defined at the corners of cells, whereas densities are assumed to be cell centered.  
+Note that one should not assume that spectra produced by the original run of Python and the run of the imported model will be identical.  There are several reasons for this: First, in creating the original model, Python accounts for the possibility that some cells are partially in the wind.  This is not possible in the imported models. Only cells that are complete in the wind are counted. Second, within Python, positions and velocities are assumed defined at the corners of cells, whereas densities are assumed to be cell centered.  If one provides a table where all of the quantities are at the same exact position (namely density is at the same position as x), there will be a slight discrepancy between the way in model as calculated internally and as represented within Python.  
 
