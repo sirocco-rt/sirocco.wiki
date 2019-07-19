@@ -22,5 +22,5 @@ The wind models incorporated into Python currently are:
 - The KWD parameterization of a bi-conical flow
 - A homologous expansion law useful for simulating SNe
 - A model of a thin shell useful for diagnostic studies 
-- [A general purpose mode for importing a wind from an ascii file](https://github.com/agnwinds/python/wiki/Wind-Models)
+- [A general purpose mode for importing a wind from an ascii file](/agnwinds/python/wiki/Importing-Models)
 
