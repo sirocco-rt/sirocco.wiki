@@ -15,11 +15,11 @@ Wind.radiation (WHICH PROBABLY WILL BE MOVED) allows for wind not only to scatte
 Wind.number of components is usually 1, but can be greater if one wishes to construct a wind from a combination of several wind models, for example a fast flow near the poles of a system, and a slow for near the disk.  If the number of components exceeds 1, then the remaining questions relating to the wind will be posed multiple times.
 
 The wind models incorporated into Python currently are:
-- [The Shlosman and Vitello parameterization of a bi-conical flow](/agnwinds/python/wiki/SV)
+- [The Shlosman and Vitello (SV) parameterization of a bi-conical flow](/agnwinds/python/wiki/SV)
 - A fairly standard parameterization of a spherical outflow for a hot star
 - A special purpose mode used by us for importing models from Zeus and Pluto
 - A simple model for a corona above the disk
-- The KWD parameterization of a bi-conical flow
+- (The Knigge Woods and Drew (KWD) parameterization of a bi-conical flow)(/agnwinds/python/wiki/KWD)
 - A homologous expansion law useful for simulating SNe
 - A model of a thin shell useful for diagnostic studies 
 - [A general purpose mode for importing a wind from an ascii file](/agnwinds/python/wiki/Importing-Models)
