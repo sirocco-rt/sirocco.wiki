@@ -19,7 +19,7 @@ The wind models incorporated into Python currently are:
 - A fairly standard parameterization of a spherical outflow for a hot star
 - A special purpose mode used by us for importing models from Zeus and Pluto
 - A simple model for a corona above the disk
-- (The Knigge Woods and Drew (KWD) parameterization of a bi-conical flow)(/agnwinds/python/wiki/KWD)
+- [The Knigge Woods and Drew (KWD) parameterization of a bi-conical flow](/agnwinds/python/wiki/KWD)
 - A homologous expansion law useful for simulating SNe
 - A model of a thin shell useful for diagnostic studies 
 - [A general purpose mode for importing a wind from an ascii file](/agnwinds/python/wiki/Importing-Models)
