@@ -1,5 +1,3 @@
-# Spectrum generation: models with large optical depth and velocities
-
 With the current machinery to create spectra, it is possible to come across the
 situation where models with large optical depths or wind velocities generate
 spectra with different flux normalisation depending on the wavelength range.
