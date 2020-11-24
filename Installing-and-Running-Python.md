@@ -85,6 +85,7 @@ The python directory structure is fairly simple:
 * bin: The location of the executables. (It is a good idea to put this directory in your path)
 * software: This directory contains libraries which are used in in python that must be recompiled when creating an installation on a new machine, currently a version of the GNU scientific library gsl
 * Example: A directory with a various examples of python runs. 
+* docs: A directory containing the various types of documentation of python (in various stages of construction). To get started with this open the page labelled documentation_overview.html
 
 
 
