@@ -57,12 +57,14 @@ Any comments, email jm8g08@soton.ac.uk or long@stsci.edu.
 
 The python directory structure is fairly simple:
 
-* progs: location of source code for various fully debugged version of the code (Note that the progs directory is created as part of the make process.)
+* source: location of source code for various fully debugged version of the code 
+* py_progs: location of various python scripts which are useful for examining outputs of the code and various other puposes
 * bin: location of executables
-* data: location for all datafiles. Files that are mainly for reference should be gzipped to save space. Such files are not recreated in
+* xdata: location for all datafiles that are part of the main distributions
+* data: location of extra atomic data files and models that can be useful in specific cases
 * bin: The location of the executables. (It is a good idea to put this directory in your path)
-* software: This directory contains libraries which are used in in python that must be recompiled when creating an installation on a new machine, primarily Bill Pence's cfitsio package and the GNU scientific library gsl
-* Example: A directory with a few examples of python runs. (Note that the input files will have changed and so one may not be able to run these examples without some changes in the input files.)
+* software: This directory contains libraries which are used in in python that must be recompiled when creating an installation on a new machine, currently a version of the GNU scientific library gsl
+* Example: A directory with a various examples of python runs. 
 
 
 
