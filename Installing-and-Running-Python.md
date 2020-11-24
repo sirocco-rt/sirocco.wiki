@@ -52,6 +52,26 @@ Please see the [wiki](https://github.com/agnwinds/python/wiki/Installing-and-Run
 
 Any comments, email jm8g08@soton.ac.uk or long@stsci.edu.
 
+### Auxiliary programs
+
+There are two programs that are useful for extracting information about models
+
+* windsave2table generates a series of astropy tables that can be used to inspect elements of the various models, including densities of specific ions
+* py_wind is a mainly interactive routine that prints similar infomation to the screen.
+
+The two files are run as follows
+
+
+    $ windsave2table root
+    $ py_wind root
+
+Brief descriptions of command line options for running these routines can obtained using a -h switch
+
+### Python scripts
+
+Various python scripts to look at the data are contained in the directory py_progs.  The scripts are largely developed in an astroconda environment, although one can certainly install the individual modules used in other ways.
+
+To use this scripts effectively, one should add this directory to one's PATH and PYTHONPATH
 
 ### Directory structure
 
