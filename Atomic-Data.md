@@ -1,6 +1,13 @@
 This is a description of how to get and use atomic data for Python
 ksl's earlier work on this is on confluence. The principle motivation for this page is to understand how to add macro atoms
 
+At present, the atomic data that is used in Python is contained in the directory, xdata, that is part of the main distribution.
+When python is run, it links this directory to the current working directory as the subdirectory data.  Historically, the atomic data 
+was contained in a separate repository called data, which contained not only the atomic data, but a large number of stellar models
+for use with Python.  Today this repository, contains the models but not the atomic data.  
+
+***Note that this information on this page is not entirely up today, as we are transitioning to useing ReadtheDocs for all Python documentaion***
+
 To obtain atomic data, cd $PYTHON/data and then clone the data branch:
 
 ```
