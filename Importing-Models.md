@@ -1,3 +1,5 @@
+*** This page is deprecated.  See [ReadTheDocs](http://agnwinds.readthedocs.io/en/dev/).***
+
 Python can read 1D or 2.5D grids of density and velocity, instead of setting up the model from an analytic prescription. Caution should be exercised with this mode, as it is still in a development phase, and the mode requires the user to ensure that things like mass and angular momentum conservation are enforced.
 
 This mode is activated via wind type option "imported", which triggers an extra question, e.g. 
