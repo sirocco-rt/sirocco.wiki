@@ -1,3 +1,6 @@
+**This is deprecated**
+
+
 [Knigge, Woods & Drew (1995)](https://ui.adsabs.harvard.edu/abs/1995MNRAS.273..225K/abstract) developed a parameterization for a bi-conical flow, which in slightly modified form is built into Python.  The variables that must be defined are as follows:
  
 ```
