@@ -1,3 +1,5 @@
+**Deprecated. See ReadTheDocs**
+
 Python produces a large number of files in both binary and ascii format
 
 * [Spectra](/agnwinds/python/wiki/Outputs:-Spectra)
