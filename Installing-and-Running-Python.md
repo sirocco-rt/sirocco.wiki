@@ -1,4 +1,4 @@
-***This page is deprecated.  See  [ReadTheDocs](http://agnwinds.readthedocs.io/en/dev/) for up to date information */
+***This page is deprecated.  See  [ReadTheDocs](http://agnwinds.readthedocs.io/en/dev/) for up to date information**
 
 What machines will python run on? We have run python various versions of linux and on Mac . It is compiled using mpicc, with an option to compile with gcc. It uses the Gnu Scientific Libraries (gsl)
 
