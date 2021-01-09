@@ -1,3 +1,5 @@
+**This is deprecated. See ReadTheDocs**
+
 ### Introduction
 
 Python is a hybrid Monte Carlo/Sobolev radiative transfer code that
