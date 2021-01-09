@@ -1,3 +1,5 @@
+**This page is deprecated. See ReadTheDocs**
+
 Python allows for various types of models, which are defined by the following parameters
 
 ```
