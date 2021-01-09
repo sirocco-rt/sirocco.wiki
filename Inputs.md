@@ -1,4 +1,4 @@
-
+**Deprecated - See ReadTheDocs**
 
 * [Inputs: Overview](https://github.com/agnwinds/python/wiki/Inputs:--Overview)
 * [Inputs: System Description](/agnwinds/python/wiki/System-Description)
