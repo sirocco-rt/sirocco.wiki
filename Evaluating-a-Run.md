@@ -1,3 +1,6 @@
+***This page is deprecated. See the page on [ReadTheDocs](http://agnwinds.readthedocs.io/en/dev/).***
+
+
 Determining whether Python has run successfully from a a scientific point of view depends very specifically on one's goals.  Did the spectra turn out to be what one expected?  Here by evaluation we mean, did my run complete without significant errors and did the ionization structure converge to a "steady state" given the number of ionization cycles, the number of photons, and the frequency distributions of the photons we chose.  
 
 # Convergence
