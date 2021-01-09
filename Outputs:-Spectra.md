@@ -1,3 +1,5 @@
+**Deprecated. See ReadTheDods**
+
 ## Spectra
 
 Python is intended to produce simulated spectra.  These spectra are all ascii tables intended to be accessible with software packages such as astropy.  
