@@ -1,3 +1,5 @@
+**This page is deprecated. See ReadTheDocs instead**
+
 Most systems will contain a disk.   
 
 The parameters describing the disk are typically:
