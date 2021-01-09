@@ -1,3 +1,5 @@
+**This page is deprecated.  Information has been moved to ReadTheDocs**
+
 [Shlosman & Vitello 1993](https://ui.adsabs.harvard.edu/abs/1993ApJ...409..372S/abstract) were among the first to attempt to model cataclysmic variables in terms of a biconical outflow.  Our slightly generalized version of their wind model is incorporated into Python, and is specified with the following parameters.
 
 ```
