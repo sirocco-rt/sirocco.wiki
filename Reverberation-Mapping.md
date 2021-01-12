@@ -1,3 +1,5 @@
+**This is superceded by information on ReadTheDocs**
+
 Python's new reverberation mapping option is set up to produce a *.delay_dump* output file containing details of each scattering photon, that can be post-processed by the separate **bindata** utility to produce velocity-resolved transfer function plots. It calculates delays by tracking photon paths through the wind, and converting the distance into a delay relative to photons travelling directly from the central source to each observer.
 
 # Running Python in RV mode
