@@ -1,3 +1,8 @@
+# The information here is all outdated, and is in the process of being deleted
+
+## The documentation is now on [ReadTheDocs](https://agnwinds.readthedocs.io/en/dev/)
+
+
 Python, aside from being a programming language, is a radiative transfer code.
 
 To use Python, contact long@stsci.edu
